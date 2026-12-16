@@ -16,6 +16,7 @@
 Case studies on the site:
 - [Makefolk](https://lenkka-solo.github.io/#makefolk): own product, a live workspace for designers, designed and built with AI
 - [Klaris](https://lenkka-solo.github.io/#klaris): concept, pharmaceutical operations platform with a coded prototype
+- [Racemo](https://lenkka-solo.github.io/#racemo) ([Behance](https://www.behance.net/gallery/260015127/Racemo-Smart-Vineyard-Platform-UXUI)): concept, a smart vineyard platform that tells a winery which day to harvest each plot: a web app for the winemaker and a phone app for the agronomist
 - [WatchTogether](https://lenkka-solo.github.io/#watchtogether): concept, a mobile app for watching films together
 - [Brain Trainers](https://lenkka-solo.github.io/#trainers) ([Behance](https://www.behance.net/gallery/259006155/Brain-Trainers-EdTech-Platform-Redesign-UXUI)): personal concept, online brain trainers for school students: audit, user journey, design system and 55 screens
 - [Aura AI](https://lenkka-solo.github.io/#aura) ([Behance](https://www.behance.net/gallery/250208511/Aura-AI-SaaS-Landing-Page-Design)): concept, landing page for an AI workspace assistant; the case page embeds the full landing that scrolls with the page
