@@ -177,12 +177,12 @@ LLMS = f'''# Elena Soloveva — Product Designer (UX/UI)
 ## Projects
 Case studies on the site (each has its own page; Russian versions live at {BASE}/ru/cases/<name>/):
 - [Makefolk]({BASE}/#makefolk): own product, a live workspace for designers, designed and built with AI; try the demo without sign-up at https://makefolk.app/demo
-- [Klaris]({BASE}/#klaris): concept, pharmaceutical operations platform with a coded prototype
-- [Racemo]({BASE}/#racemo) ([Behance](https://www.behance.net/gallery/260015127/Racemo-Smart-Vineyard-Platform-UXUI)): concept, a smart vineyard platform that tells a winery which day to harvest each plot: a web app for the winemaker and a phone app for the agronomist
+- [Klaris]({BASE}/#klaris): pharmaceutical operations platform with a coded prototype
+- [Racemo]({BASE}/#racemo) ([Behance](https://www.behance.net/gallery/260015127/Racemo-Smart-Vineyard-Platform-UXUI)): a smart vineyard platform that tells a winery which day to harvest each plot: a web app for the winemaker and a phone app for the agronomist
 - [Circa]({BASE}/#circa) ([Behance](https://www.behance.net/gallery/260314487/Circa-Energy-Forecast-Dashboard-UXUI)): an energy forecast dashboard for web and iOS: sleep, heart rate and habits folded into an hour-by-hour forecast, with a sandbox for tomorrow, self-trials and a body map
-- [WatchTogether]({BASE}/#watchtogether): concept, a mobile app for watching films together; the case page embeds the working prototype (veto roulette, mood wheel, shared watchlist, live session with reactions)
-- [Brain Trainers]({BASE}/#trainers) ([Behance](https://www.behance.net/gallery/259006155/Brain-Trainers-EdTech-Platform-Redesign-UXUI)): personal concept, online brain trainers for school students: audit, user journey, design system and 55 screens
-- [Aura AI]({BASE}/#aura) ([Behance](https://www.behance.net/gallery/250208511/Aura-AI-SaaS-Landing-Page-Design)): concept, landing page for an AI workspace assistant; the case page embeds the full landing that scrolls with the page
+- [WatchTogether]({BASE}/#watchtogether): a mobile app for watching films together; the case page embeds the working prototype (veto roulette, mood wheel, shared watchlist, live session with reactions)
+- [Brain Trainers]({BASE}/#trainers) ([Behance](https://www.behance.net/gallery/259006155/Brain-Trainers-EdTech-Platform-Redesign-UXUI)): online brain trainers for school students: audit, user journey, design system and 55 screens
+- [Aura AI]({BASE}/#aura) ([Behance](https://www.behance.net/gallery/250208511/Aura-AI-SaaS-Landing-Page-Design)): landing page for an AI workspace assistant; the case page embeds the full landing that scrolls with the page
 
 More work:
 - [Aura AI](https://www.behance.net/gallery/250208511/Aura-AI-SaaS-Landing-Page-Design): AI SaaS landing page
