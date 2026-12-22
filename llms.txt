@@ -15,12 +15,12 @@
 ## Projects
 Case studies on the site (each has its own page; Russian versions live at https://lenkka-solo.github.io/ru/cases/<name>/):
 - [Makefolk](https://lenkka-solo.github.io/cases/makefolk/): own product, a live workspace for designers, designed and built with AI; try the demo without sign-up at https://makefolk.app/demo
-- [Klaris](https://lenkka-solo.github.io/cases/klaris/): concept, pharmaceutical operations platform with a coded prototype
-- [Racemo](https://lenkka-solo.github.io/cases/racemo/) ([Behance](https://www.behance.net/gallery/260015127/Racemo-Smart-Vineyard-Platform-UXUI)): concept, a smart vineyard platform that tells a winery which day to harvest each plot: a web app for the winemaker and a phone app for the agronomist
+- [Klaris](https://lenkka-solo.github.io/cases/klaris/): pharmaceutical operations platform with a coded prototype
+- [Racemo](https://lenkka-solo.github.io/cases/racemo/) ([Behance](https://www.behance.net/gallery/260015127/Racemo-Smart-Vineyard-Platform-UXUI)): a smart vineyard platform that tells a winery which day to harvest each plot: a web app for the winemaker and a phone app for the agronomist
 - [Circa](https://lenkka-solo.github.io/cases/circa/) ([Behance](https://www.behance.net/gallery/260314487/Circa-Energy-Forecast-Dashboard-UXUI)): an energy forecast dashboard for web and iOS: sleep, heart rate and habits folded into an hour-by-hour forecast, with a sandbox for tomorrow, self-trials and a body map
-- [WatchTogether](https://lenkka-solo.github.io/cases/watchtogether/): concept, a mobile app for watching films together; the case page embeds the working prototype (veto roulette, mood wheel, shared watchlist, live session with reactions)
-- [Brain Trainers](https://lenkka-solo.github.io/cases/trainers/) ([Behance](https://www.behance.net/gallery/259006155/Brain-Trainers-EdTech-Platform-Redesign-UXUI)): personal concept, online brain trainers for school students: audit, user journey, design system and 55 screens
-- [Aura AI](https://lenkka-solo.github.io/cases/aura/) ([Behance](https://www.behance.net/gallery/250208511/Aura-AI-SaaS-Landing-Page-Design)): concept, landing page for an AI workspace assistant; the case page embeds the full landing that scrolls with the page
+- [WatchTogether](https://lenkka-solo.github.io/cases/watchtogether/): a mobile app for watching films together; the case page embeds the working prototype (veto roulette, mood wheel, shared watchlist, live session with reactions)
+- [Brain Trainers](https://lenkka-solo.github.io/cases/trainers/) ([Behance](https://www.behance.net/gallery/259006155/Brain-Trainers-EdTech-Platform-Redesign-UXUI)): online brain trainers for school students: audit, user journey, design system and 55 screens
+- [Aura AI](https://lenkka-solo.github.io/cases/aura/) ([Behance](https://www.behance.net/gallery/250208511/Aura-AI-SaaS-Landing-Page-Design)): landing page for an AI workspace assistant; the case page embeds the full landing that scrolls with the page
 
 More work:
 - [Aura AI](https://www.behance.net/gallery/250208511/Aura-AI-SaaS-Landing-Page-Design): AI SaaS landing page
