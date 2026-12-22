@@ -14,7 +14,9 @@ TODAY = datetime.date.today().isoformat()
 rd = lambda p: io.open(p, encoding='utf-8').read()
 # site verification: paste only the content value from Google Search Console, Yandex Webmaster, Bing Webmaster
 VERIFY = {'google-site-verification': 'EQERDk7aeHVjLIzkw0EPR5FrewIlQuEFuxq6TnBmAiw', 'yandex-verification': 'c4b5c10b165d2a65', 'msvalidate.01': 'CAFE5D6DD59BAAECFFE90BE7B6B50725'}
-CASE_IDS = ['makefolk', 'klaris', 'racemo', 'watchtogether', 'trainers', 'aura', 'unite']
+CASE_IDS = ['makefolk', 'klaris', 'racemo', 'circa', 'watchtogether', 'trainers', 'aura']
+# hidden for now (const HIDDEN in index.html): no page, no sitemap entry, the old address sends people to the home page
+HIDDEN_IDS = ['unite']
 def wr(p, t):
     os.makedirs(os.path.dirname(p), exist_ok=True); io.open(p, 'w', encoding='utf-8').write(t)
 
@@ -24,6 +26,7 @@ style = src[src.index('<style>'):src.index('</style>') + 8]
 body = src[src.index('</style>') + 8:src.index('<script>')].strip()
 script = src[src.index('<script>'):].strip()
 LOCK = 'const LOCK = true;' in script
+assert json.loads(re.search(r'^const HIDDEN = (\[.*?\]);$', script, re.M).group(1)) == HIDDEN_IDS
 FAQ = json.loads(re.search(r'const FAQ = (\[.*?\]);\n', script).group(1))
 SEOT = json.loads(re.search(r'const SEOT = (\{.*?\});\n', script).group(1))
 if LOCK:
@@ -176,15 +179,14 @@ Case studies on the site (each has its own page; Russian versions live at {BASE}
 - [Makefolk]({BASE}/#makefolk): own product, a live workspace for designers, designed and built with AI; try the demo without sign-up at https://makefolk.app/demo
 - [Klaris]({BASE}/#klaris): concept, pharmaceutical operations platform with a coded prototype
 - [Racemo]({BASE}/#racemo) ([Behance](https://www.behance.net/gallery/260015127/Racemo-Smart-Vineyard-Platform-UXUI)): concept, a smart vineyard platform that tells a winery which day to harvest each plot: a web app for the winemaker and a phone app for the agronomist
+- [Circa]({BASE}/#circa) ([Behance](https://www.behance.net/gallery/260314487/Circa-Energy-Forecast-Dashboard-UXUI)): an energy forecast dashboard for web and iOS: sleep, heart rate and habits folded into an hour-by-hour forecast, with a sandbox for tomorrow, self-trials and a body map
 - [WatchTogether]({BASE}/#watchtogether): concept, a mobile app for watching films together; the case page embeds the working prototype (veto roulette, mood wheel, shared watchlist, live session with reactions)
 - [Brain Trainers]({BASE}/#trainers) ([Behance](https://www.behance.net/gallery/259006155/Brain-Trainers-EdTech-Platform-Redesign-UXUI)): personal concept, online brain trainers for school students: audit, user journey, design system and 55 screens
 - [Aura AI]({BASE}/#aura) ([Behance](https://www.behance.net/gallery/250208511/Aura-AI-SaaS-Landing-Page-Design)): concept, landing page for an AI workspace assistant; the case page embeds the full landing that scrolls with the page
-- [Unite]({BASE}/#unite): own product in design, a couples mobile app: shared tasks, goals, budget, memories and a daily mood check-in; 20 screens, key decisions and a coded prototype of tasks, mood check-in, goals and budget
 
 More work:
 - [Aura AI](https://www.behance.net/gallery/250208511/Aura-AI-SaaS-Landing-Page-Design): AI SaaS landing page
 - [Profreza24](https://www.behance.net/gallery/254563699/Profreza24-Website-for-Manufacturing-Company): manufacturing company website
-- SaveFlow: own product, an AI library for screenshots, images and links (in beta)
 
 ## Profiles
 - Behance: https://www.behance.net/lenkka_solo
@@ -244,14 +246,15 @@ async def main():
     # only the images the published page really uses
     used = {'me'} | set(re.findall(r"'(soon-[a-z]+)'", script)) | set(re.findall(r"img\('([a-z0-9-]+)'\)", script))
     AS = json.loads(re.search(r"^const AS = (\{.*\});$", script, re.M).group(1))
-    refs = set(re.findall(r"ca\('([a-z]+)','([a-z]+)'\)", script)) | set(re.findall(r"\['(makefolk|klaris|racemo|watchtogether|trainers|aura|unite)','([a-z]+)',", script))
+    refs = set(re.findall(r"ca\('([a-z]+)','([a-z]+)'\)", script)) | set(re.findall(r"\['(makefolk|klaris|racemo|circa|watchtogether|trainers|aura|unite)','([a-z]+)',", script))
     for p_, k_ in sorted(refs):
         n, w = AS[p_][k_][0], AS[p_][k_][1]
         for lg in ('ru', 'en'): used |= {f'{p_}-{lg}-{n}-1200', f'{p_}-{lg}-{n}-{w}'}
     for cid in CASE_IDS:
         for lg in ('ru', 'en'): used |= {f'{cid}-{lg}-01-cover-1200'}
     os.makedirs(tmp + 'img'); os.makedirs(tmp + 'og')
-    vids = [f'trainers-{lg}-{k}' for k in re.findall(r"^const VID = \{(\w+):", script, re.M) for lg in ('ru', 'en')]
+    vids = [f'{p_}-{lg}-{k}' for k, p_ in re.findall(r"^ (\w+): \[\d+, .*, '([a-z]+)'\]", script, re.M) for lg in ('ru', 'en')]
+    assert len(vids) == 6, vids
     used |= {v + '-poster' for v in vids}
     for n in sorted(used): shutil.copy(SRC + 'img/' + n + '.webp', tmp + 'img/' + n + '.webp')
     for v in vids: shutil.copy(SRC + 'img/' + v + '.mp4', tmp + 'img/' + v + '.mp4')
@@ -297,6 +300,7 @@ async def main():
         else: c.update(cases=cases[lg])
         wr(tmp + path.lstrip('/') + 'index.html', page(c, pre[path]))
     wr(tmp + 'clients/index.html', stub('/', 'en')); wr(tmp + 'ru/clients/index.html', stub('/ru/', 'ru'))
+    for cid in HIDDEN_IDS: wr(tmp + 'cases/' + cid + '/index.html', stub('/', 'en')); wr(tmp + 'ru/cases/' + cid + '/index.html', stub('/ru/', 'ru'))
     wr(tmp + '404.html', P404); wr(tmp + 'robots.txt', ROBOTS)
     llms = LLMS.rstrip() + '\n\n## In short\n' + ''.join(f"- {x['q']['en']} {x['a']['en']}\n" for x in FAQ)
     for cid in CASE_IDS: llms = llms.replace(f'({BASE}/#{cid})', f'({BASE}{cpath("en", cid)})')
