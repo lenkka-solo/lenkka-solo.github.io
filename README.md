@@ -20,3 +20,6 @@
 
 ## Нельзя удалять из main
 `google5528d2483880f140.html`, `google034a496688a5ba95.html` и мета-теги google-site-verification, msvalidate.01, yandex-verification — это подтверждение сайта в Google Search Console, Bing Webmaster Tools и Яндекс Вебмастере.
+
+## CV
+`cv/cv.html` is the resume template (RU and EN in one file, `?lang=en`). Edit the data at the top of its script, then run `python3 render.py` inside `cv/` (needs Playwright) and copy the two PDFs to `cv/` in the main branch.
