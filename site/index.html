@@ -1212,6 +1212,15 @@ h1,h2,h3,p{margin:0}
 @media (max-width:640px){.hero p,.cs .bd > p{font-size:17px}}
 .csh h2{font-size:clamp(24px,2.3vw,34px);letter-spacing:-.035em}
 @media (max-width:640px){.hb .hb-li{display:none}}
+
+/* about page */
+.sec.ab-st{padding-top:clamp(28px,3.4vw,44px)}
+.ab-st .ab-tx{max-width:40em;display:flex;flex-direction:column;gap:1em}
+.ab-st .ab-tx p{font-size:18px;line-height:1.6}
+.ab-bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.ab-go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.ab-go p{max-width:32em;font-size:15px;line-height:1.5;color:var(--muted)}
+@media (max-width:640px){.ab-st .ab-tx p{font-size:17px}}
 </style>
 
 <div class="frame"><div class="page">
@@ -1277,7 +1286,7 @@ const UI = {
   ru:{ name:'Елена Соловьева', role:'Продуктовый дизайнер (UX/UI)', open:'Открыта к вакансиям', place:'Работаю удалённо',
        bio:'7 лет в дизайне. Платформы с данными, мобильные приложения и собственные продукты.',
        h1a:'Продуктовый дизайнер', h1b:'платформ с данными и AI-продуктов', sub:'От сценариев и структуры до дизайн-системы и прототипа в коде.',
-       nWork:'Кейсы', qP:'Вопросы', qH:'Коротко обо мне', nExp:'Опыт', nSk:'Навыки', nAp:'Подход', nAi:'AI в работе', nCt:'Контакты', theme:'Сменить тему', menu:'Разделы',
+       nWork:'Кейсы', qP:'Вопросы', qH:'Коротко обо мне', nExp:'Опыт', nSk:'Навыки', nAb:'Обо мне', nAp:'Подход', nAi:'AI в работе', nCt:'Контакты', theme:'Сменить тему', menu:'Разделы',
        wP:'Кейсы', wH:'Кейсы с задачей, решениями и результатом',
        xP:'Опыт', xH:'7 лет в дизайне: от сайтов и веб-интерфейсов до платформ с данными и собственных продуктов', now:'Сейчас', past:'Раньше', xMore:'Все места работы и образование есть в резюме',
        cv:'Открыть резюме', cvS:'Резюме', write:'Написать', tgBtn:'Написать в Telegram',
@@ -1292,7 +1301,7 @@ const UI = {
   en:{ name:'Elena Soloveva', role:'Product Designer (UX/UI)', open:'Open to roles', place:'Remote',
        bio:'Seven years in design. Data-heavy platforms, mobile apps and products of my own.',
        h1a:'Product designer', h1b:'for data-heavy platforms and AI products', sub:'From user flows and structure to a design system and a coded prototype.',
-       nWork:'Work', qP:'Questions', qH:'In short, about me', nExp:'Experience', nSk:'Skills', nAp:'Approach', nAi:'AI in my work', nCt:'Contact', theme:'Switch theme', menu:'Sections',
+       nWork:'Work', qP:'Questions', qH:'In short, about me', nExp:'Experience', nSk:'Skills', nAb:'About me', nAp:'Approach', nAi:'AI in my work', nCt:'Contact', theme:'Switch theme', menu:'Sections',
        wP:'Work', wH:'Cases with the problem, the decisions and the outcome',
        xP:'Experience', xH:'Seven years in design: from websites and web interfaces to data platforms and products of my own', now:'Current', past:'Past', xMore:'Every role and my education are in the CV',
        cv:'Open the CV', cvS:'CV', write:'Message me', tgBtn:'Message me on Telegram',
@@ -1309,7 +1318,7 @@ const t = k => ty(UI[lang][k]);
 
 const FAQ = [{"q": {"ru": "Чем вы занимаетесь?", "en": "What do you do?"}, "a": {"ru": "Я продуктовый дизайнер (UX/UI). Чаще всего проектирую веб-платформы с данными: дашборды, сложные формы, рабочие места для разных ролей. Делаю и мобильные приложения. Веду задачу от сценариев и структуры до дизайн-системы и передачи в разработку.", "en": "I’m a product designer (UX/UI). Most often I design data-heavy web platforms: dashboards, complex forms, workspaces for different roles. I also design mobile apps. I take a task from user flows and structure to a design system and developer handoff."}}, {"q": {"ru": "Какой у вас опыт?", "en": "What is your experience?"}, "a": {"ru": "7 лет в дизайне. Работала над государственными цифровыми платформами для сельского хозяйства с дашбордами (под NDA), над сервисом страхования путешествий и над сайтами. Сейчас развиваю собственный продукт Makefolk.", "en": "Seven years in design. I worked on government digital platforms for agriculture with dashboards (under NDA), on a travel insurance service and on websites. Now I’m growing my own product, Makefolk."}}, {"q": {"ru": "Вы только рисуете макеты?", "en": "Do you only make mockups?"}, "a": {"ru": "Нет, собираю интерактивные прототипы и небольшие продукты в коде с помощью ИИ. Прототипы в кейсах на этом сайте можно прощелкать, а Makefolk я спроектировала, собрала и запустила сама.", "en": "No, I also build interactive prototypes and small products in code with AI. The prototypes in the cases on this site are clickable, and Makefolk I designed, built and launched myself."}}, {"q": {"ru": "Как с вами связаться?", "en": "How can I reach you?"}, "a": {"ru": "Работаю удаленно. Ищу постоянную работу в продуктовой команде или агентстве, проектные задачи тоже рассматриваю. Telegram: @lenkka_solo, почта: lenkka.solo@gmail.com.", "en": "I work remotely. I’m looking for a permanent role in a product team or an agency and also consider project work. Telegram: @lenkka_solo, email: lenkka.solo@gmail.com."}}];
 const SEOT = {"klaris": {"ru": "дизайн платформы для фармацевтического производства", "en": "pharmaceutical manufacturing platform design"}, "racemo": {"ru": "дизайн веб-платформы и мобильного приложения для виноделия", "en": "web platform and mobile app design for winemaking"}, "circa": {"ru": "дизайн дашборда и мобильного приложения с прогнозом энергии", "en": "energy forecast dashboard and mobile app design"}, "makefolk": {"ru": "рабочее пространство для дизайнеров, спроектировано и собрано с ИИ", "en": "a workspace for designers, designed and built with AI"}, "watchtogether": {"ru": "дизайн iOS-приложения для совместного просмотра фильмов", "en": "iOS app design for watching films together"}, "trainers": {"ru": "редизайн EdTech-платформы и дизайн-система", "en": "EdTech platform redesign and design system"}, "aura": {"ru": "дизайн лендинга для AI-продукта", "en": "landing page design for an AI product"}, "unite": {"ru": "дизайн мобильного приложения для пар", "en": "mobile app design for couples"}};
-const NAV = [['works','nWork','grid'],['exp','nExp','brief'],['skills','nSk','pen'],['approach','nAp','layers'],['ai','nAi','spark'],['ft','nCt','mail']];
+const NAV = [['works','nWork','grid'],['exp','nExp','brief'],['skills','nSk','pen'],['about','nAb','layers'],['ft','nCt','mail']];
 const EXP = [
   [1,{ru:'Makefolk',en:'Makefolk'},{ru:'2026 — сейчас',en:'2026 — now'},{ru:'Свой продукт',en:'Own product'},{ru:'Придумала, спроектировала и собрала с AI платформу для дизайнеров. Работает на makefolk.app.',en:'Conceived, designed and built with AI a workspace for designers. Live at makefolk.app.'}],
   [0,{ru:'АгроПромЦифра',en:'AgroPromCifra'},{ru:'апр 2025 — дек 2026',en:'Apr 2025 — Dec 2026'},{ru:'Старший UX/UI-дизайнер',en:'Senior UX/UI designer'},{ru:'Государственная цифровая платформа для участников агрорынка и связанные с ней системы. Проектировала сценарии для разных ролей пользователей в веб-версии и мобильном приложении: дашборды, реестры, поиск и фильтры. Собирала кликабельные прототипы в HTML, проводила UX-аудиты, развивала дизайн-систему. Проекты под NDA, подробнее расскажу на собеседовании.',en:'A government digital platform for agricultural market participants and related systems. Designed flows for different user roles on web and mobile: dashboards, registries, search and filters. Built clickable HTML prototypes, ran UX audits and grew the design system. Projects under NDA; happy to walk through them in an interview.'}],
@@ -1713,6 +1722,29 @@ const BY = Object.fromEntries(CASES.map(c => [c.id, c]));
 /* on the published site every case has its own page: /cases/<id>/ and /ru/cases/<id>/ (old #id links still open) */
 const caseHref = id => SITE ? (lang === 'ru' ? '/ru' : '') + '/cases/' + id + '/' : '#' + id;
 const homeHref = () => lang === 'ru' ? '/ru/' : '/';
+/* the about page: a short story first, then approach and AI in my work (moved off the home page) */
+const ABOUT = {
+  h: {ru: 'Обо мне', en: 'About me'},
+  lead: {ru: 'Продуктовый дизайнер (UX/UI). Семь лет в дизайне: от сайтов до платформ с данными и собственного продукта.', en: 'Product designer (UX/UI). Seven years in design: from websites to data-heavy platforms and a product of my own.'},
+  story: [
+    {ru: 'Я Елена. В дизайн пришла через сайты и лендинги: начинала в 2021 году, потом несколько лет вела веб-проекты в Project Wave. Делала сайты, интерфейсы и прототипы, проверяла вёрстку и учила младших дизайнеров работать в Figma.',
+     en: 'I’m Elena. I came to design through websites and landing pages: I started in 2021, then spent several years on web projects at Project Wave. I designed websites, interfaces and prototypes, checked front-end builds and taught junior designers to work in Figma.'},
+    {ru: 'Со временем задачи стали сложнее. В сервисе страхования путешествий я выстраивала информационную архитектуру и пользовательские сценарии, собирала макеты и проводила юзабилити-тесты. Потом почти два года была старшим UX/UI-дизайнером на государственной платформе для участников агрорынка: дашборды, реестры, поиск и сценарии для разных ролей пользователей, в вебе и на мобильных.',
+     en: 'Over time the work got more complex. At a travel insurance service I built the information architecture and user flows, designed the screens and ran usability tests. Then for almost two years I was a senior UX/UI designer on a government platform for agricultural market participants: dashboards, registries, search and flows for different user roles, on web and mobile.'},
+    {ru: 'Параллельно я начала собирать интерфейсы в коде с помощью AI. Так появился Makefolk, рабочее место для дизайнеров-фрилансеров: я сама его придумала, спроектировала, собрала и запустила. Прототипы в кейсах на этом сайте тоже живые, их можно прощелкать.',
+     en: 'Alongside that I started building interfaces in code with AI. That is how Makefolk came about, a workspace for freelance designers that I came up with, designed, built and launched myself. The prototypes in the cases on this site are live too, you can click through them.'},
+    {ru: 'Сейчас ищу постоянную работу в продуктовой команде или агентстве, проектные задачи тоже рассматриваю. Работаю удаленно.',
+     en: 'Now I’m looking for a permanent role in a product team or an agency, and I also consider project work. I work remotely.'}
+  ],
+  teaser: {ru: 'Как я пришла к продуктовому дизайну, что приношу в команду и как работаю с AI.', en: 'How I came to product design, what I bring to a team and how I work with AI.'},
+  more: {ru: 'Обо мне', en: 'About me'},
+  teaserH: {ru: 'Моя история, подход и AI в работе', en: 'My story, approach and AI in my work'},
+  read: {ru: 'Читать', en: 'Read'},
+  home: {ru: 'Главная', en: 'Home'},
+  title: {ru: 'Обо мне — Елена Соловьева, продуктовый дизайнер (UX/UI)', en: 'About — Elena Soloveva, Product Designer (UX/UI)'}
+};
+const aboutHref = () => SITE ? (lang === 'ru' ? '/ru' : '') + '/about/' : '#about';
+const isAbout = () => !LOCK && (location.hash === '#about' || (SITE && /^(?:\/ru)?\/about\/?$/.test(location.pathname)));
 const pathCase = () => { const m = location.pathname.match(/^(?:\/ru)?\/cases\/([a-z0-9-]+)\/?$/); return m ? m[1] : ''; };
 const cur = () => LOCK ? null : (BY[(location.hash || '').slice(1)] || (SITE ? BY[pathCase()] : null)) || null;
 const SOON_L = {ru:'Скоро на сайте',en:'Not published yet'}, SOON_S = {ru:'Загляните позже',en:'Come back soon'};
@@ -1754,7 +1786,7 @@ function renderSide(){
    <span class="st"><i></i>${esc(t('open'))}</span>
    <p class="sd-bio">${esc(t('bio'))}</p>
    <div class="sd-pl mono">${esc(t('place'))}</div>
-   <nav class="sd-nav" aria-label="${esc(t('menu'))}">${NAV.map(([id, k, icn], i) => `<button type="button" data-to="${id}" data-spy="${id}"${spyId === id ? ' aria-current="true"' : ''}>${ic[icn]}<span>${esc(t(k))}</span><em class="mono">0${i + 1}</em></button>`).join('')}</nav>
+   <nav class="sd-nav" aria-label="${esc(t('menu'))}">${NAV.map(([id, k, icn], i) => `<button type="button" ${id === 'about' ? 'data-go="about"' : `data-to="${id}"`} data-spy="${id}"${spyId === id ? ' aria-current="true"' : ''}>${ic[icn]}<span>${esc(t(k))}</span><em class="mono">0${i + 1}</em></button>`).join('')}</nav>
    <div class="sd-ct">
      <a class="sd-cta" href="https://t.me/lenkka_solo" target="_blank" rel="noopener">${ic.tg} ${esc(t('tgBtn'))}</a>
      <div class="sd-row"><a href="${CV()}" target="_blank" rel="noopener">${ic.doc} ${esc(t('cvS'))} <span class="k-ar">↗</span></a><a href="https://www.linkedin.com/in/lenkka-solo" target="_blank" rel="noopener" aria-label="LinkedIn">${ic.li}</a><a href="https://www.behance.net/lenkka_solo" target="_blank" rel="noopener" aria-label="Behance"><span class="k-be"><i>B</i><i>ē</i></span></a><a href="https://www.pinterest.com/lenkka_solo/" target="_blank" rel="noopener" aria-label="Pinterest">${ic.pin}</a><a href="https://dprofile.ru/lenkka_solo" target="_blank" rel="noopener" aria-label="Dprofile"><span class="k-be"><i>D</i><i>p</i></span></a></div>
@@ -1851,6 +1883,24 @@ function renderHome(){
      <ul class="skl rv">${SKILLS.map((x, i) => `<li><em class="mono">${String(i + 1).padStart(2, '0')}</em><span>${esc(T(x))}</span></li>`).join('')}</ul>
      <div class="ai-ft rv">${SKTOOLS.map(x => `<span class="chip">${x}</span>`).join('')}</div>
    </section>
+   <section class="sec" id="about">
+     ${split(T(ABOUT.more), T(ABOUT.teaserH))}
+     <div class="ab-go rv"><p>${esc(T(ABOUT.teaser))}</p><a class="btn g" href="${aboutHref()}">${esc(T(ABOUT.read))} <span class="k-ar">→</span></a></div>
+   </section>`;
+}
+
+/* ================= about page ================= */
+function renderAbout(){
+  $('#main').innerHTML = `
+   <div class="ch">
+     <button class="back" type="button" data-go="">${ic.back.replace('<svg', '<svg width="14" height="14"')} ${esc(T(ABOUT.home))}</button>
+     <h1>${esc(T(ABOUT.h))}</h1>
+     <p class="lead">${esc(T(ABOUT.lead))}</p>
+   </div>
+   <section class="sec ab-st" id="story">
+     <div class="ab-tx rv">${ABOUT.story.map(p => `<p>${esc(T(p))}</p>`).join('')}</div>
+     <div class="ab-bt rv"><a class="btn" href="https://t.me/lenkka_solo" target="_blank" rel="noopener">${ic.tg} ${esc(t('write'))}</a><a class="btn g" href="${CV()}" target="_blank" rel="noopener">${esc(t('cvS'))} <span class="k-ar">↗</span></a></div>
+   </section>
    <section class="sec" id="approach">
      ${split(t('aP'), t('aH'))}
      <div class="cards">${APPROACH.map(([a, h], i) => `<div class="cardx rv" style="transition-delay:${i * 100}ms"><div class="dt" data-anim="d${a}" aria-hidden="true"></div><div class="dcap"><h3>${esc(T(APT[a]))}</h3><p>${esc(T(h))}</p></div></div>`).join('')}</div>
@@ -1860,10 +1910,7 @@ function renderHome(){
      <div class="ai"><div class="rv"><div class="dt dt-w" data-anim="dreview" aria-hidden="true"></div><div class="dcap"><h3>${esc(T(AIT[0]))}</h3><p>${esc(T(AIT[1]))}</p></div></div><ul class="lst rv">${AI.map(([a, d]) => `<li><b>${esc(T(a))}</b><span>${esc(T(d))}</span></li>`).join('')}</ul></div>
      <div class="ai-ft rv">${AITOOLS.map(x => `<span class="chip">${x}</span>`).join('')}<a href="${caseHref('makefolk')}">${esc(t('iL'))} →</a></div>
    </section>
-   <section class="sec" id="faq">
-     ${split(t('qP'), t('qH'))}
-     <ul class="lst faq rv">${FAQ.map(x => `<li><b>${esc(T(x.q))}</b><span>${esc(T(x.a))}</span></li>`).join('')}</ul>
-   </section>`;
+`;
 }
 
 /* ================= case page ================= */
@@ -3114,6 +3161,7 @@ function setSpy(id){ spyId = id; $$('[data-spy]').forEach(b => b.dataset.spy ===
 function mountSpy(){
   if(spy) spy.disconnect();
   if(cur()){ setSpy('works'); return; }
+  if(isAbout()){ setSpy('about'); return; }
   setSpy('');
   const seen = new Set();
   spy = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)); const hit = NAV.map(n => n[0]).filter(id => seen.has(id)); setSpy(hit.length ? hit[hit.length - 1] : ''); }, {rootMargin: '-30% 0px -60% 0px'});
@@ -3138,14 +3186,14 @@ document.addEventListener('click', e => { const a = e.target.closest('.cnv a'); 
 let pending = null;
 function route(scroll){
   const c = cur();
-  c ? renderCase(c) : renderHome();
+  c ? renderCase(c) : isAbout() ? renderAbout() : renderHome();
   mount(); mountSpy(); mountCaseNav(); waveRow();
   if(pending){ const el = document.getElementById(pending); pending = null; if(el){ el.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); return; } }
   if(scroll !== false) window.scrollTo(0, 0);
 }
-function setTitle(){ if(!SITE) return; const c = cur(); document.title = c ? `${T(c.name)} — ${SEOT[c.id] ? SEOT[c.id][lang] : (lang === 'ru' ? 'кейс' : 'case study')} | ${lang === 'ru' ? 'Елена Соловьева' : 'Elena Soloveva'}` : (window.__TITLE ? window.__TITLE[lang] : document.title); }
+function setTitle(){ if(!SITE) return; const c = cur(); document.title = !c && isAbout() ? T(ABOUT.title) : c ? `${T(c.name)} — ${SEOT[c.id] ? SEOT[c.id][lang] : (lang === 'ru' ? 'кейс' : 'case study')} | ${lang === 'ru' ? 'Елена Соловьева' : 'Elena Soloveva'}` : (window.__TITLE ? window.__TITLE[lang] : document.title); }
 function go(id){
-  if(SITE){ const to = id ? caseHref(id) : homeHref(); if(location.pathname + location.hash !== to){ try { history.pushState(null, '', to); } catch(e){ location.href = to; return; } } route(); setTitle(); return; }
+  if(SITE){ const to = id === 'about' ? aboutHref() : id ? caseHref(id) : homeHref(); if(location.pathname + location.hash !== to){ try { history.pushState(null, '', to); } catch(e){ location.href = to; return; } } route(); setTitle(); return; }
   if((!id && !location.hash) || ('#' + id) === location.hash){ route(); return; }
   if(id) location.hash = id; else { try { history.pushState('', '', location.pathname + location.search); } catch(e){ location.hash = ''; return; } route(); }
 }
@@ -3155,8 +3203,8 @@ function all(scroll){ renderHeader(); renderSide(); renderFooter(); route(scroll
 document.addEventListener('click', e => {
   const x = e.target;
   const ln = SITE && !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && x.closest('a[href]');
-  if(ln && !ln.target){ const m = ln.getAttribute('href').match(/^(?:\/ru)?\/cases\/([a-z0-9-]+)\/$/); if(m && BY[m[1]]){ e.preventDefault(); go(m[1]); return; } }
-  const lg = x.closest('[data-lang]'); if(lg){ lang = lg.dataset.lang; store.set('v2lang', lang); document.documentElement.lang = lang; if(SITE){ const c = cur(); try { history.replaceState(null, '', c ? caseHref(c.id) : homeHref()); } catch(err){} } all(false); setTitle(); return; }
+  if(ln && !ln.target){ const m = ln.getAttribute('href').match(/^(?:\/ru)?\/cases\/([a-z0-9-]+)\/$/); if(m && BY[m[1]]){ e.preventDefault(); go(m[1]); return; } if(/^(?:\/ru)?\/about\/$/.test(ln.getAttribute('href'))){ e.preventDefault(); go('about'); return; } }
+  const lg = x.closest('[data-lang]'); if(lg){ lang = lg.dataset.lang; store.set('v2lang', lang); document.documentElement.lang = lang; if(SITE){ const c = cur(); try { history.replaceState(null, '', c ? caseHref(c.id) : isAbout() ? aboutHref() : homeHref()); } catch(err){} } all(false); setTitle(); return; }
   if(x.closest('[data-act="mode"]')){ mode = mode === 'dark' ? 'light' : 'dark'; store.set('v2mode', mode); applyMode(); renderHeader(); renderSide(); $$('.ios').forEach(e => { e.classList.toggle('dk', mode === 'dark'); e.dispatchEvent(new Event('themesync')); }); return; }
   const to = x.closest('[data-to]'); if(to){ const id = to.dataset.to, el = document.getElementById(id); if(el && (id === 'ft' || !cur())) el.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); else { pending = id; go(''); } return; }
   const g = x.closest('[data-go]'); if(g){ go(g.dataset.go); return; }
