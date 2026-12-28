@@ -1391,6 +1391,16 @@ h1,h2,h3,p{margin:0}
 .c-rs .zcd{padding-bottom:2.15em}
 .c-rs .zrl .ztr2{left:0;width:100%;background:linear-gradient(90deg,transparent calc(50% - .5px),#9A9C92 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)) 50% 0/.5em 100% repeat-x}
 .c-rs .zrl .ztr2::after{background:linear-gradient(90deg,transparent calc(50% - .75px),#55574F calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px)) 50% 0/2.5em 100% repeat-x}
+
+/* industries running line (replaced the stats row) */
+.ind{margin:clamp(26px,3vw,36px) calc(-1 * clamp(16px,2.6vw,30px)) 0;padding:clamp(16px,1.8vw,22px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ind-tr{display:flex;width:max-content;animation:indmv 42s linear infinite}
+.ind:hover .ind-tr{animation-play-state:paused}
+.ind-g{display:flex;align-items:center}
+.ind-g span{padding:0 clamp(18px,1.8vw,28px);font:500 clamp(22px,2vw,30px)/1.1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.ind-g i{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.22}
+@keyframes indmv{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ind-tr{animation:none}}
 </style>
 </head>
 <body>
@@ -1467,7 +1477,7 @@ h1,h2,h3,p{margin:0}
   <span class="zlt">лимит 3 520</span>
   <div class="zbt"><i></i>В норме<span>81% лимита</span></div></div></a></div></div></div>
      </div>
-     <div class="hst"><div><b>7&nbsp;лет</b><span>в&nbsp;дизайне</span></div><div><b>Живые прототипы</b><span>в&nbsp;кейсах их можно прощелкать</span></div><button class="go" type="button" data-to="works"><span>Листайте дальше</span><i><span class="k-dn">↓</span></i></button></div>
+     <div class="ind" role="list" aria-label="Отрасли"><div class="ind-tr"><span class="ind-g"><span role="listitem">AgriTech</span><i></i><span role="listitem">GovTech</span><i></i><span role="listitem">EdTech</span><i></i><span role="listitem">E-commerce</span><i></i><span role="listitem">PropTech</span><i></i><span role="listitem">Fintech</span><i></i><span role="listitem">HealthTech</span><i></i><span role="listitem">SaaS</span><i></i></span><span class="ind-g" aria-hidden="true"><span role="presentation">AgriTech</span><i></i><span role="presentation">GovTech</span><i></i><span role="presentation">EdTech</span><i></i><span role="presentation">E-commerce</span><i></i><span role="presentation">PropTech</span><i></i><span role="presentation">Fintech</span><i></i><span role="presentation">HealthTech</span><i></i><span role="presentation">SaaS</span><i></i></span></div></div>
    </section>
    <section class="sec" id="works">
      <div class="split rv"><span class="lab">Кейсы · 6</span><h2><span class="w" style="transition-delay:0ms">Кейсы</span> <span class="w" style="transition-delay:55ms">с&nbsp;задачей,</span> <span class="w" style="transition-delay:110ms">решениями</span> <span class="w" style="transition-delay:165ms">и&nbsp;результатом</span></h2></div>
@@ -2183,6 +2193,8 @@ const CT = () => [
 ];
 const ctStrip = hide => CT().filter(x => LOCK || BY[x[0]]).map(([id, name, what, cls, inner]) => `<div class="ctw"${hide ? ' aria-hidden="true"' : ''}><a class="ct ${cls}"${LOCK ? '' : ` href="${caseHref(id)}"`} tabindex="-1" aria-label="${esc(name + ': ' + what)}">${inner}</a></div>`).join('');
 
+/* industries I have worked in, as a slow running line under the hero tiles */
+const INDUSTRIES = ['AgriTech', 'GovTech', 'EdTech', 'E-commerce', 'PropTech', 'Fintech', 'HealthTech', 'SaaS'];
 function renderHome(){
   $('#main').innerHTML = `
    <section class="hero">
@@ -2194,7 +2206,7 @@ function renderHome(){
      <div class="hb"><a class="btn" href="https://t.me/lenkka_solo" target="_blank" rel="noopener">${ic.tg} ${esc(t('write'))}</a><a class="btn g" href="${CV()}" target="_blank" rel="noopener">${esc(t('cvS'))} <span class="k-ar">↗</span></a><a class="btn g hb-li" href="https://www.linkedin.com/in/lenkka-solo" target="_blank" rel="noopener">LinkedIn ↗</a></div>
      <div class="tick"><div class="tr">${ctStrip()}${ctStrip(1)}</div></div>
      </div>
-     <div class="hst">${[1, 2].map(k => `<div><b>${esc(t('s' + k + 'n'))}</b><span>${esc(t('s' + k + 'l'))}</span></div>`).join('')}<button class="go" type="button" data-to="works"><span>${esc(t('toWork'))}</span><i><span class="k-dn">↓</span></i></button></div>
+     <div class="ind" role="list" aria-label="${esc(lang === 'ru' ? 'Отрасли' : 'Industries')}"><div class="ind-tr">${[0, 1].map(d => `<span class="ind-g"${d ? ' aria-hidden="true"' : ''}>${INDUSTRIES.map(x => `<span role="${d ? 'presentation' : 'listitem'}">${x}</span><i></i>`).join('')}</span>`).join('')}</div></div>
    </section>
    <section class="sec" id="works">
      ${split(t('wP') + ' · ' + CASES.length, t('wH'))}
