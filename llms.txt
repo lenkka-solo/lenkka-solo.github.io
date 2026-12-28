@@ -6,9 +6,13 @@
 - Contact: Telegram https://t.me/lenkka_solo, email lenkka.solo@gmail.com
 - CV: https://lenkka-solo.github.io/cv/Elena_Soloveva_CV_EN.pdf, https://lenkka-solo.github.io/cv/Elena_Soloveva_CV_RU.pdf
 
+## About
+Full story, approach and how I use AI: https://lenkka-solo.github.io/about/ (Russian: https://lenkka-solo.github.io/ru/about/)
+I came to design through websites and landing pages in 2021, then spent several years on web projects at Project Wave and taught junior designers to work in Figma. At a travel insurance service I built the information architecture and user flows and ran usability tests. Then for almost two years I was a senior UX/UI designer on a government platform for agricultural market participants. Alongside that I started building interfaces in code with AI, which is how Makefolk came about. Now I am looking for a permanent role in a product team or an agency and also consider project work.
+
 ## Experience
 - Makefolk, own product, 2026 to now: a workspace for designers, live at https://makefolk.app
-- AgroPromCifra, UX/UI designer, Apr 2025 to Dec 2026: a government digital platform for agricultural market participants and related systems: flows for different user roles on web and mobile, dashboards, registries, search and filters, clickable HTML prototypes, UX audits and the design system (NDA)
+- AgroPromCifra, senior UX/UI designer, Apr 2025 to Dec 2026: a government digital platform for agricultural market participants and related systems: flows for different user roles on web and mobile, dashboards, registries, search and filters, clickable HTML prototypes, UX audits and the design system (NDA)
 - Travel insurance (NDA), UX/UI designer, Jan 2024 to Feb 2025
 - Project Wave, web designer, Sep 2021 to Mar 2025
 
