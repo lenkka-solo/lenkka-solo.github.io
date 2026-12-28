@@ -49,6 +49,19 @@ body{font-family:Onest,system-ui,sans-serif;color:#121211;background:#fff;-webki
 /* footer */
 .nw{white-space:nowrap}
 aside{font-size:11.2px}
+.nw{white-space:nowrap}
+/* sidebar: each kind of content looks like itself — a list, tags, a dated list */
+aside .sec+.sec{margin-top:13px}
+.dl{list-style:none;display:flex;flex-direction:column;gap:3px}
+.dl li{position:relative;padding-left:12px;line-height:1.35}
+.dl li:before{content:"";position:absolute;left:1px;top:.56em;width:4px;height:4px;border-radius:50%;background:#b3b3ab}
+.tg{display:flex;flex-wrap:wrap;gap:3px 4px}
+.tg span{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:99px;background:#f1f1ec;font-size:10.2px;line-height:1;white-space:nowrap}
+.nt{margin-top:5px;font-size:10.6px;line-height:1.4;color:#6b6b64}
+.ed{list-style:none;display:flex;flex-direction:column;gap:5px}
+.ed li{display:grid;line-height:1.3}
+.ed b{font-weight:500}
+.ed small{color:#6b6b64;font-size:10.4px;margin-top:1px}
 .ft{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #d6d6cf;padding-top:10px;margin-top:16px;font-size:9.6px;color:#85857c}
 </style></head>
 <body><div class="page" id="cv"></div>
@@ -68,9 +81,9 @@ const D = {
    ['апр – авг 2021','AG digital','Веб-дизайнер',['Сайты, редизайны, Tilda','Баннеры, презентации, брендбуки']]],
   side:[
    ['Что я делаю','list',['Исследования, CJM, информационная архитектура','Вайрфреймы, финальные макеты, прототипы','Юзабилити-тесты и аудиты','Дашборды и сложные интерфейсы с данными','Дизайн-системы и передача в разработку','Сайты и лендинги','Айдентика и визуальные системы','Прототипы и MVP в коде']],
-   ['Инструменты','text','Figma, Framer, Tilda, Notion, Photoshop, Illustrator'],
-   ['AI в работе','text','Claude, ChatGPT, Codex, Lovable, Figma Make: синтез исследований, UX-тексты, прототипы и код'],
-   ['Отрасли','text','AgriTech, GovTech, EdTech, E-commerce, PropTech, Fintech, HealthTech, IT и SaaS'],
+   ['Инструменты','tags',['Figma','Framer','Tilda','Notion','Photoshop','Illustrator']],
+   ['AI в работе','tags',['Claude','ChatGPT','Codex','Lovable','Figma Make'],'Синтез исследований, UX-тексты, прототипы и код'],
+   ['Отрасли','tags',['AgriTech','GovTech','EdTech','E-commerce','PropTech','Fintech','HealthTech','IT и SaaS']],
    ['Образование','edu',[['UI/UX-дизайнер','Pentaschool, 2022–2023'],['Digital-дизайнер','Perasperadastra, 2024'],['Проджект-менеджмент','PMCLUB, 2024'],['Интернет-маркетинг','МИТУ, 2023 – сейчас']]]],
   foot:['dprofile.ru/lenkka_solo','behance.net/lenkka_solo','linkedin.com/in/lenkka-solo']},
  en:{name:'Elena Soloveva',title:'Product Designer (UX/UI)',status:'Open to roles',
@@ -87,9 +100,9 @@ const D = {
    ['Apr – Aug 2021','AG digital','Web designer',['Websites, redesigns, Tilda','Banners, presentations, brand books']]],
   side:[
    ['What I do','list',['User research, CJM, information architecture','Wireframes, hi-fi UI, prototypes','Usability testing and audits','Dashboards and complex data interfaces','Design systems and developer handoff','Websites and landing pages','Brand identity and visual systems','Prototypes and MVPs in code']],
-   ['Tools','text','Figma, Framer, Tilda, Notion, Photoshop, Illustrator'],
-   ['AI in my work','text','Claude, ChatGPT, Codex, Lovable, Figma Make: research synthesis, UX copy, prototypes and code'],
-   ['Industries','text','AgriTech, GovTech, EdTech, E-commerce, PropTech, Fintech, HealthTech, IT & SaaS'],
+   ['Tools','tags',['Figma','Framer','Tilda','Notion','Photoshop','Illustrator']],
+   ['AI in my work','tags',['Claude','ChatGPT','Codex','Lovable','Figma Make'],'Research synthesis, UX copy, prototypes and code'],
+   ['Industries','tags',['AgriTech','GovTech','EdTech','E-commerce','PropTech','Fintech','HealthTech','IT & SaaS']],
    ['Education','edu',[['UI/UX designer','Pentaschool, 2022–2023'],['Digital designer','Perasperadastra, 2024'],['Project management','PMCLUB, 2024'],['Internet marketing','MITU, 2023 – now']]]],
   foot:['behance.net/lenkka_solo','dprofile.ru/lenkka_solo','linkedin.com/in/lenkka-solo']}
 };
@@ -101,9 +114,10 @@ const ty = s => { for(let i = 0; i < 3; i++) s = s.replace(TY[lang], '$1$2' + NB
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const T = s => esc(ty(s)).replace(/([^\s\u00a0·]+-[^\s\u00a0·,]+)/g, '<span class="nw">$1</span>');
 const d = D[lang];
-const side = d.side.map(([h, kind, v]) => `<section class="sec"><div class="lb">${T(h)}</div>${
-  kind === 'list' ? `<ul class="ls">${v.map(x => `<li>${T(x)}</li>`).join('')}</ul>` :
-  kind === 'edu' ? `<ul class="ls ed">${v.map(([a, b]) => `<li>${T(a)}<small>${T(b)}</small></li>`).join('')}</ul>` :
+const side = d.side.map(([h, kind, v, note]) => `<section class="sec"><div class="lb">${T(h)}</div>${
+  kind === 'list' ? `<ul class="dl">${v.map(x => `<li>${T(x)}</li>`).join('')}</ul>` :
+  kind === 'edu' ? `<ul class="ed">${v.map(([a, b]) => `<li><b>${T(a)}</b><small>${T(b)}</small></li>`).join('')}</ul>` :
+  kind === 'tags' ? `<div class="tg">${v.map(x => `<span>${esc(x)}</span>`).join('')}</div>${note ? `<p class="nt">${T(note)}</p>` : ''}` :
   `<p class="tx">${T(v)}</p>`}</section>`).join('');
 document.getElementById('cv').innerHTML = `
  <header class="hd">
