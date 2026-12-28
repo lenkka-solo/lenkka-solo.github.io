@@ -1401,6 +1401,12 @@ h1,h2,h3,p{margin:0}
 .ind-g i{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.22}
 @keyframes indmv{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ind-tr{animation:none}}
+
+/* hero tiles stand still: one set, scrolls sideways by hand; only the industries line below runs */
+.tick{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent)}
+.tick::-webkit-scrollbar{display:none}
+.tick .tr,.tick.t2 .tr{animation:none!important;transform:none!important;padding:0 clamp(16px,2.6vw,30px)}
+.tick .ctw{scroll-snap-align:start;scroll-margin-left:clamp(16px,2.6vw,30px)}
 </style>
 </head>
 <body>
@@ -2140,7 +2146,7 @@ function renderHome(){
      <h1>${esc(t('h1a'))}&nbsp;<span class="gl" aria-hidden="true"><svg viewBox="0 0 24 24"><rect class="b1" x="1" y="11" width="5.6" height="12" rx="1.8"/><rect class="b2" x="8.2" y="5" width="5.6" height="18" rx="1.8"/><rect class="b3" x="15.4" y="14" width="5.6" height="9" rx="1.8"/><path class="sp" d="M20 0l1.25 3.45L24.7 4.7l-3.45 1.25L20 9.4l-1.25-3.45L15.3 4.7l3.45-1.25z"/></svg></span> ${esc(t('h1b')).replace(/\S+-\S+/g, '<span class="nw">$&</span>')}</h1>
      <p>${esc(t('sub'))}</p>
      <div class="hb"><a class="btn" href="https://t.me/lenkka_solo" target="_blank" rel="noopener">${ic.tg} ${esc(t('write'))}</a><a class="btn g" href="${CV()}" target="_blank" rel="noopener">${esc(t('cvS'))} <span class="k-ar">↗</span></a><a class="btn g hb-li" href="https://www.linkedin.com/in/lenkka-solo" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-     <div class="tick"><div class="tr">${ctStrip()}${ctStrip(1)}</div></div>
+     <div class="tick"><div class="tr">${ctStrip()}</div></div>
      </div>
      <div class="ind" role="list" aria-label="${esc(lang === 'ru' ? 'Отрасли' : 'Industries')}"><div class="ind-tr">${[0, 1].map(d => `<span class="ind-g"${d ? ' aria-hidden="true"' : ''}>${INDUSTRIES.map(x => `<span role="${d ? 'presentation' : 'listitem'}">${x}</span><i></i>`).join('')}</span>`).join('')}</div></div>
    </section>
