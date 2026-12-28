@@ -1385,6 +1385,12 @@ h1,h2,h3,p{margin:0}
 .c-kz .zbt{background:#12323B;color:#fff}
 .c-kz .zbt i{background:#7BE0A8}
 .c-kz .zbt span{color:#9FB9C0}
+
+/* Racemo: the ruler is drawn from its centre, so the needle always sits on a long tick under the middle of the number;
+   the number and ruler sit halfway between the header and the button */
+.c-rs .zcd{padding-bottom:2.15em}
+.c-rs .zrl .ztr2{left:0;width:100%;background:linear-gradient(90deg,transparent calc(50% - .5px),#9A9C92 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)) 50% 0/.5em 100% repeat-x}
+.c-rs .zrl .ztr2::after{background:linear-gradient(90deg,transparent calc(50% - .75px),#55574F calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px)) 50% 0/2.5em 100% repeat-x}
 </style>
 </head>
 <body>
