@@ -1267,16 +1267,54 @@ h1,h2,h3,p{margin:0}
 .ab-go p{max-width:32em;font-size:15px;line-height:1.5;color:var(--muted)}
 @media (max-width:640px){.ab-st .ab-tx p{font-size:17px}}
 
-/* hero tiles: one surface per tile, like Lalo — no card inside a card, no caption under it */
-.ct .zcd{inset:0;border-radius:0;background:none;padding:1.05em 1.1em}
-.c-mt,.c-mf{background:radial-gradient(70% 55% at 100% 100%,rgba(212,243,74,.55),rgba(212,243,74,0)),linear-gradient(180deg,#F6F6F8,#E4E5EA)}
-.c-mt .zcd,.c-mf .zcd{padding:1em}
-.c-kb,.c-kd{background:radial-gradient(65% 50% at 0% 100%,rgba(182,221,75,.42),rgba(182,221,75,0)),linear-gradient(180deg,#CBE5EC,#EEF6F8)}
-.c-rs{background:radial-gradient(70% 50% at 100% 0%,rgba(196,223,80,.32),rgba(196,223,80,0)),linear-gradient(180deg,#F3F3EE,#DCDDD2)}
-.c-rs .zcd{background:none;padding:1em 1.05em}
-.c-ts{background:radial-gradient(65% 55% at 100% 100%,rgba(59,107,246,.22),rgba(59,107,246,0)),linear-gradient(180deg,#F1F4FD,#D8E1F8)}
-.c-ts .zcd{padding:1.05em}
+/* hero tiles: one surface per tile, like Lalo — no card inside a card, no caption under it.
+   One grid for all: text sits 1em from the edges, the header is one row at the top,
+   the bottom pill or legend sits like Lalo's (.85em of its own size from the edges). */
+.ct .zcd{inset:0;border-radius:0;background:none;padding:1em;display:flex;flex-direction:column}
+.ct .zcd>.zh{flex:none;display:flex;justify-content:space-between;align-items:center;min-height:1.6em;font-size:1em}
+.ct .zcd>.zh b{font-size:.82em;font-weight:500;color:#141519}
+.ct .zcd>.zh .zch{font-size:.68em;height:2.1em;padding:0 .85em;background:rgba(255,255,255,.72);color:#5B6066}
 .ctl{display:none}
+/* Makefolk */
+.c-mt,.c-mf{background:radial-gradient(70% 55% at 100% 100%,rgba(212,243,74,.55),rgba(212,243,74,0)),linear-gradient(180deg,#F6F6F8,#E4E5EA)}
+.c-mt .zh i{background:rgba(255,255,255,.8)}
+.c-mt .zup{margin-top:.6em}
+.c-mt .zrw{margin-top:.5em;background:rgba(255,255,255,.55);box-shadow:none}
+.c-mt .zpl{background:#fff}
+.c-mf .zlm{flex:1;display:flex;flex-direction:column;margin-top:.6em;padding:.75em .8em;border-radius:.9em}
+.c-mf .zlm b{font-size:1.5em;margin-top:.2em}
+.c-mf .zlm .zbar{margin-top:auto}
+.c-mf .ztwo{margin-top:.45em}
+.c-mf .ztwo div{background:rgba(255,255,255,.7);padding:.55em .65em}
+.c-mf .ztwo div+div{background:#F2D4EE}
+/* Klaris */
+.c-kb,.c-kd{background:radial-gradient(65% 50% at 0% 100%,rgba(182,221,75,.42),rgba(182,221,75,0)),linear-gradient(180deg,#CBE5EC,#EEF6F8)}
+.c-kb .zbs{left:1em;right:1em;top:3.2em;bottom:2.4em;gap:.5em}
+.c-kb .zbs i{background:repeating-linear-gradient(135deg,#B3DCE6 0 2px,rgba(255,255,255,.75) 2px 5px)}
+.c-kb .zbs i::before{box-shadow:0 0 0 .15em #EEF6F8}
+.c-kb .zds{left:1em;right:1em;bottom:1em;font-size:.6em;gap:.5em}
+.c-kd .zdn{top:50%;width:6.6em;height:6.6em;margin:-3.05em 0 0 -3.3em}
+.c-kd .zlg{left:1em;right:1em;bottom:1em;justify-content:center;gap:1.4em;font-size:.6em}
+/* Racemo */
+.c-rs{background:radial-gradient(70% 50% at 100% 0%,rgba(196,223,80,.32),rgba(196,223,80,0)),linear-gradient(180deg,#F3F3EE,#DCDDD2)}
+.c-rs .zcd>.zh{display:block;min-height:0;font-size:.9em}
+.c-rs .zdg{margin-top:.5em}
+.c-rs .zbt{left:.85em;right:.85em;bottom:.85em;height:2.9em;font-size:.72em}
+/* Circa: the header on the same grid */
+.c-ce .zh{left:1em;right:1em;top:1em;min-height:1.6em;align-items:center;font-size:1em}
+.c-ce .zh b,.c-ce .zh span{font-size:.82em}
+.c-ce .zh b{font-weight:500}
+/* Brain Trainers */
+.c-ts{background:radial-gradient(65% 55% at 100% 100%,rgba(59,107,246,.22),rgba(59,107,246,0)),linear-gradient(180deg,#F1F4FD,#D8E1F8)}
+.c-ts .zsk{flex:none;height:2.4em;background:repeating-linear-gradient(135deg,#C5D3F6 0 2px,rgba(255,255,255,.7) 2px 5px)}
+.c-ts .zcs2{flex:none;margin-top:.6em}
+.c-ts .zcs2 .zch{font-size:.64em;background:rgba(255,255,255,.75)}
+.c-ts .zst{margin-top:auto;align-items:flex-end}
+.c-ts .zst b{font-size:1.7em}
+.c-ts .zbr{height:3.2em;gap:.28em}
+.c-ts .zbr i{width:.55em}
+.c-ts .zbr i.zo{width:.55em;height:.55em!important;background:#BFCDF2}
+.c-ts .zcs2 .zch:last-child{background:rgba(255,255,255,.75);color:#384056}
 </style>
 </head>
 <body>
@@ -1319,7 +1357,7 @@ h1,h2,h3,p{margin:0}
   <div class="zbt"><i></i>11:00–13:00<span>focus window</span></div></a></div><div class="ctw"><a class="ct c-rs" href="/cases/racemo/" tabindex="-1" aria-label="Racemo: sugar sample"><div class="zcd"><div class="zh">Sample<span>Sorra, 14 September</span></div>
   <div class="zdg"><svg viewBox="0 0 19 7"><circle cx="1.5" cy="0.5" r=".42"></circle><circle cx="2.5" cy="0.5" r=".42"></circle><circle cx="3.5" cy="0.5" r=".42"></circle><circle cx="0.5" cy="1.5" r=".42"></circle><circle cx="4.5" cy="1.5" r=".42"></circle><circle cx="4.5" cy="2.5" r=".42"></circle><circle cx="3.5" cy="3.5" r=".42"></circle><circle cx="2.5" cy="4.5" r=".42"></circle><circle cx="1.5" cy="5.5" r=".42"></circle><circle cx="0.5" cy="6.5" r=".42"></circle><circle cx="1.5" cy="6.5" r=".42"></circle><circle cx="2.5" cy="6.5" r=".42"></circle><circle cx="3.5" cy="6.5" r=".42"></circle><circle cx="4.5" cy="6.5" r=".42"></circle><circle cx="8.7" cy="0.5" r=".42"></circle><circle cx="7.7" cy="1.5" r=".42"></circle><circle cx="8.7" cy="1.5" r=".42"></circle><circle cx="8.7" cy="2.5" r=".42"></circle><circle cx="8.7" cy="3.5" r=".42"></circle><circle cx="8.7" cy="4.5" r=".42"></circle><circle cx="8.7" cy="5.5" r=".42"></circle><circle cx="7.7" cy="6.5" r=".42"></circle><circle cx="8.7" cy="6.5" r=".42"></circle><circle cx="9.7" cy="6.5" r=".42"></circle><circle cx="12.9" cy="6.5" r=".42"></circle><circle cx="14.5" cy="0.5" r=".42"></circle><circle cx="15.5" cy="0.5" r=".42"></circle><circle cx="16.5" cy="0.5" r=".42"></circle><circle cx="17.5" cy="0.5" r=".42"></circle><circle cx="18.5" cy="1.5" r=".42"></circle><circle cx="18.5" cy="2.5" r=".42"></circle><circle cx="15.5" cy="3.5" r=".42"></circle><circle cx="16.5" cy="3.5" r=".42"></circle><circle cx="17.5" cy="3.5" r=".42"></circle><circle cx="18.5" cy="4.5" r=".42"></circle><circle cx="18.5" cy="5.5" r=".42"></circle><circle cx="14.5" cy="6.5" r=".42"></circle><circle cx="15.5" cy="6.5" r=".42"></circle><circle cx="16.5" cy="6.5" r=".42"></circle><circle cx="17.5" cy="6.5" r=".42"></circle></svg></div><div class="zun">°Brix on the refractometer</div>
   <div class="zrl"><div class="ztr2"></div><b></b></div><div class="zbt">Record point 1</div></div></a></div><div class="ctw"><a class="ct c-ts" href="/cases/trainers/" tabindex="-1" aria-label="Brain Trainers: student progress"><div class="zcd"><div class="zsk"><i></i><span>Memory</span><em>75%</em></div>
-  <div class="zcs2"><span class="zch">Memory</span><span class="zch">Attention</span><span class="zch">Thinking</span><span class="zch">✓ Correct</span></div>
+  <div class="zcs2"><span class="zch">Memory</span><span class="zch">Attention</span><span class="zch">Thinking</span></div>
   <div class="zst"><div><small>Sessions this week</small><b>3 of 5</b><small>goal: 5 sessions</small></div><div class="zbr"><i style="height:60%"></i><i style="height:100%;animation-delay:80ms"></i><i style="height:78%;animation-delay:160ms"></i><i class="zo"></i><i class="zo"></i></div></div></div></a></div><div class="ctw"><a class="ct c-mf" href="/cases/makefolk/" tabindex="-1" aria-label="Makefolk: finances"><div class="zcd"><div class="zh"><b>Finances</b><span class="zch">All ↗</span></div>
   <div class="zlm"><small>Received this month</small><b>$1,362</b><div class="zbar"><i></i></div><small style="margin-top:.35em">68% of goal</small></div>
   <div class="ztwo"><div><small>Awaiting</small>$1,008</div><div><small>Overdue</small>1 payment</div></div></div></a></div><div class="ctw"><a class="ct c-kd" href="/cases/klaris/" tabindex="-1" aria-label="Klaris: assets by zone"><div class="zcd"><div class="zh"><b>Assets by zone</b><span class="zch">214 units</span></div>
@@ -1338,7 +1376,7 @@ h1,h2,h3,p{margin:0}
   <div class="zbt"><i></i>11:00–13:00<span>focus window</span></div></a></div><div class="ctw" aria-hidden="true"><a class="ct c-rs" href="/cases/racemo/" tabindex="-1" aria-label="Racemo: sugar sample"><div class="zcd"><div class="zh">Sample<span>Sorra, 14 September</span></div>
   <div class="zdg"><svg viewBox="0 0 19 7"><circle cx="1.5" cy="0.5" r=".42"></circle><circle cx="2.5" cy="0.5" r=".42"></circle><circle cx="3.5" cy="0.5" r=".42"></circle><circle cx="0.5" cy="1.5" r=".42"></circle><circle cx="4.5" cy="1.5" r=".42"></circle><circle cx="4.5" cy="2.5" r=".42"></circle><circle cx="3.5" cy="3.5" r=".42"></circle><circle cx="2.5" cy="4.5" r=".42"></circle><circle cx="1.5" cy="5.5" r=".42"></circle><circle cx="0.5" cy="6.5" r=".42"></circle><circle cx="1.5" cy="6.5" r=".42"></circle><circle cx="2.5" cy="6.5" r=".42"></circle><circle cx="3.5" cy="6.5" r=".42"></circle><circle cx="4.5" cy="6.5" r=".42"></circle><circle cx="8.7" cy="0.5" r=".42"></circle><circle cx="7.7" cy="1.5" r=".42"></circle><circle cx="8.7" cy="1.5" r=".42"></circle><circle cx="8.7" cy="2.5" r=".42"></circle><circle cx="8.7" cy="3.5" r=".42"></circle><circle cx="8.7" cy="4.5" r=".42"></circle><circle cx="8.7" cy="5.5" r=".42"></circle><circle cx="7.7" cy="6.5" r=".42"></circle><circle cx="8.7" cy="6.5" r=".42"></circle><circle cx="9.7" cy="6.5" r=".42"></circle><circle cx="12.9" cy="6.5" r=".42"></circle><circle cx="14.5" cy="0.5" r=".42"></circle><circle cx="15.5" cy="0.5" r=".42"></circle><circle cx="16.5" cy="0.5" r=".42"></circle><circle cx="17.5" cy="0.5" r=".42"></circle><circle cx="18.5" cy="1.5" r=".42"></circle><circle cx="18.5" cy="2.5" r=".42"></circle><circle cx="15.5" cy="3.5" r=".42"></circle><circle cx="16.5" cy="3.5" r=".42"></circle><circle cx="17.5" cy="3.5" r=".42"></circle><circle cx="18.5" cy="4.5" r=".42"></circle><circle cx="18.5" cy="5.5" r=".42"></circle><circle cx="14.5" cy="6.5" r=".42"></circle><circle cx="15.5" cy="6.5" r=".42"></circle><circle cx="16.5" cy="6.5" r=".42"></circle><circle cx="17.5" cy="6.5" r=".42"></circle></svg></div><div class="zun">°Brix on the refractometer</div>
   <div class="zrl"><div class="ztr2"></div><b></b></div><div class="zbt">Record point 1</div></div></a></div><div class="ctw" aria-hidden="true"><a class="ct c-ts" href="/cases/trainers/" tabindex="-1" aria-label="Brain Trainers: student progress"><div class="zcd"><div class="zsk"><i></i><span>Memory</span><em>75%</em></div>
-  <div class="zcs2"><span class="zch">Memory</span><span class="zch">Attention</span><span class="zch">Thinking</span><span class="zch">✓ Correct</span></div>
+  <div class="zcs2"><span class="zch">Memory</span><span class="zch">Attention</span><span class="zch">Thinking</span></div>
   <div class="zst"><div><small>Sessions this week</small><b>3 of 5</b><small>goal: 5 sessions</small></div><div class="zbr"><i style="height:60%"></i><i style="height:100%;animation-delay:80ms"></i><i style="height:78%;animation-delay:160ms"></i><i class="zo"></i><i class="zo"></i></div></div></div></a></div><div class="ctw" aria-hidden="true"><a class="ct c-mf" href="/cases/makefolk/" tabindex="-1" aria-label="Makefolk: finances"><div class="zcd"><div class="zh"><b>Finances</b><span class="zch">All ↗</span></div>
   <div class="zlm"><small>Received this month</small><b>$1,362</b><div class="zbar"><i></i></div><small style="margin-top:.35em">68% of goal</small></div>
   <div class="ztwo"><div><small>Awaiting</small>$1,008</div><div><small>Overdue</small>1 payment</div></div></div></a></div><div class="ctw" aria-hidden="true"><a class="ct c-kd" href="/cases/klaris/" tabindex="-1" aria-label="Klaris: assets by zone"><div class="zcd"><div class="zh"><b>Assets by zone</b><span class="zch">214 units</span></div>
@@ -2045,7 +2083,7 @@ const CT = () => [
   <div class="zdg">${dotNum('21.3')}</div><div class="zun">${L2('°Brix по рефрактометру', '°Brix on the refractometer')}</div>
   <div class="zrl"><div class="ztr2"></div><b></b></div><div class="zbt">${L2('Записать точку 1', 'Record point 1')}</div></div>`],
  ['trainers', L2('Тренажёры', 'Brain Trainers'), L2('прогресс ученика', 'student progress'), 'c-ts', `<div class="zcd"><div class="zsk"><i></i><span>${L2('Память', 'Memory')}</span><em>75%</em></div>
-  <div class="zcs2"><span class="zch">${L2('Память', 'Memory')}</span><span class="zch">${L2('Внимание', 'Attention')}</span><span class="zch">${L2('Мышление', 'Thinking')}</span><span class="zch">✓ ${L2('Верно', 'Correct')}</span></div>
+  <div class="zcs2"><span class="zch">${L2('Память', 'Memory')}</span><span class="zch">${L2('Внимание', 'Attention')}</span><span class="zch">${L2('Мышление', 'Thinking')}</span></div>
   <div class="zst"><div><small>${L2('Занятий на неделе', 'Sessions this week')}</small><b>${L2('3 из 5', '3 of 5')}</b><small>${L2('цель — 5 занятий', 'goal: 5 sessions')}</small></div><div class="zbr"><i style="height:60%"></i><i style="height:100%;animation-delay:80ms"></i><i style="height:78%;animation-delay:160ms"></i><i class="zo"></i><i class="zo"></i></div></div></div>`],
  ['watchtogether', 'WatchTogether', L2('выбор по настроению', 'pick by mood'), 'c-wm', `<span class="zdot"></span><div class="zwh"><div class="zws zsr">${(lang === 'ru' ? ['Смешно', 'Душевно', 'Уютно', 'Остро', 'Жутко'] : ['Funny', 'Emotional', 'Cozy', 'Intense', 'Scary']).map(w => `<span>${w}</span>`).join('')}</div></div><div class="zar"><i></i><i></i></div>`],
  ['makefolk', 'Makefolk', L2('финансы', 'finances'), 'c-mf', `<div class="zcd"><div class="zh"><b>${L2('Финансы', 'Finances')}</b><span class="zch">${L2('Все', 'All')} ↗</span></div>
