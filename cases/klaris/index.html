@@ -1434,7 +1434,7 @@ h1,h2,h3,p{margin:0}
 .fc-tp{display:flex;flex-wrap:wrap;gap:6px}
 .fc-tp .dt-c{position:static;height:32px;padding:0 12px;border-radius:10px;font-size:13px;cursor:pointer;border:0}
 .fc-tp .dt-c.on{background:var(--hi);color:var(--hf)}
-.ft .fc-tx{margin:0;padding:14px 16px;border-radius:16px 16px 16px 6px;font-size:15px;line-height:1.45;color:var(--fg);max-width:none}
+.ft .fc-tx{margin:0;min-height:calc(4 * 1.45em + 28px);padding:14px 16px;border-radius:16px 16px 16px 6px;font-size:15px;line-height:1.45;color:var(--fg);max-width:none}
 .fc-bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fc-bt a{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;font:500 15px/1 var(--sans);color:var(--fg);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .fc-bt a.fc-wa{background:var(--hi);color:var(--hf);box-shadow:none}
@@ -2110,7 +2110,7 @@ const MSG = {
   to: {ru: 'Елене', en: 'to Elena'},
   topics: [
     {k: 'job', l: {ru: 'Вакансия', en: 'A role'}, t: {ru: 'Здравствуйте, Елена! Ищем продуктового дизайнера в команду. Хотим рассказать о вакансии и позвать на собеседование.', en: 'Hi Elena! We’re looking for a product designer to join our team. We’d like to tell you about the role and invite you to an interview.'}},
-    {k: 'proj', l: {ru: 'Проект', en: 'A project'}, t: {ru: 'Здравствуйте, Елена! Нужен дизайн веб-платформы. Расскажу о задаче и сроках, обсудим?', en: 'Hi Elena! We need a design for a web platform. Can I tell you about the task and the timeline?'}},
+    {k: 'proj', l: {ru: 'Проект', en: 'A project'}, t: {ru: 'Здравствуйте, Елена! Есть проект, нужен дизайн. Расскажу о задаче и сроках, обсудим?', en: 'Hi Elena! We have a project that needs design. Can I tell you about the task and the timeline?'}},
     {k: 'q', l: {ru: 'Вопрос', en: 'A question'}, t: {ru: 'Здравствуйте, Елена! Посмотрел ваши кейсы, есть пара вопросов.', en: 'Hi Elena! I looked through your cases and have a couple of questions.'}}
   ],
   reply: {ru: 'Текст подставится в WhatsApp, а для Telegram скопируется', en: 'The text goes into WhatsApp and is copied for Telegram'},
