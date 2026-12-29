@@ -1426,10 +1426,9 @@ h1,h2,h3,p{margin:0}
 .ft-cmp{display:none}
 @media(min-width:1080px){
   .ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);grid-template-rows:auto auto 1fr auto;column-gap:clamp(24px,3.4vw,64px);align-items:start}
-  .ft .cts .ft-m{display:none}
   .ft>h2,.ft>p,.ft>.cts{grid-column:1}
   .ft>.end{grid-column:1 / -1}
-  .ft-cmp{grid-column:2;grid-row:1 / span 3;align-self:start;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:rgba(20,20,22,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--fg);font-size:14px}
+  .ft-cmp{grid-column:2;grid-row:1 / span 3;aspect-ratio:auto;align-self:start;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:rgba(20,20,22,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--fg);font-size:14px}
 }
 .fc-h{display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
 .fc-tp{display:flex;flex-wrap:wrap;gap:6px}
@@ -1442,7 +1441,7 @@ h1,h2,h3,p{margin:0}
 .fc-bt a:hover{filter:brightness(1.08)}
 .fc-bt svg{width:17px;height:17px}
 .fc-f{display:flex;align-items:center;gap:8px;font-size:12px}
-.fc-f i{width:7px;height:7px;border-radius:50%;background:#5AD07A;box-shadow:0 0 0 3px rgba(90,208,122,.18)}
+.fc-ar{font-family:var(--sans);font-size:14px;color:var(--fg)}
 </style>
 </head>
 <body>
@@ -2114,24 +2113,25 @@ const MSG = {
     {k: 'proj', l: {ru: 'Проект', en: 'A project'}, t: {ru: 'Здравствуйте, Елена! Нужен дизайн веб-платформы. Расскажу о задаче и сроках, обсудим?', en: 'Hi Elena! We need a design for a web platform. Can I tell you about the task and the timeline?'}},
     {k: 'q', l: {ru: 'Вопрос', en: 'A question'}, t: {ru: 'Здравствуйте, Елена! Посмотрел ваши кейсы, есть пара вопросов.', en: 'Hi Elena! I looked through your cases and have a couple of questions.'}}
   ],
-  reply: {ru: 'Обычно отвечаю в течение дня', en: 'I usually reply within a day'},
+  reply: {ru: 'Текст подставится в WhatsApp, а для Telegram скопируется', en: 'The text goes into WhatsApp and is copied for Telegram'},
   copied: {ru: 'Текст скопирован, вставьте в чат', en: 'Text copied, paste it into the chat'}
 };
 let msgTopic = 'job';
+const DESK = () => { try { return matchMedia('(min-width:1080px)').matches; } catch(e){ return false; } };
+const waHref = () => DESK() ? WA + '?text=' + encodeURIComponent(msgText().replace(/\u00a0/g, ' ')) : WA;
 const msgText = () => T(MSG.topics.find(x => x.k === msgTopic).t);
 const composer = () => `<div class="ft-cmp dt" aria-label="${esc(T(MSG.head))}">
      <div class="fc-h dt-m"><span>${esc(T(MSG.head))}</span><span>${esc(T(MSG.to))}</span></div>
      <div class="fc-tp" role="group">${MSG.topics.map(x => `<button type="button" class="dt-c${x.k === msgTopic ? ' on' : ''}" data-topic="${x.k}" aria-pressed="${x.k === msgTopic}">${esc(T(x.l))}</button>`).join('')}</div>
      <p class="fc-tx dt-p">${esc(msgText())}</p>
-     <div class="fc-bt"><a class="fc-wa" href="${WA}?text=${encodeURIComponent(msgText().replace(/\u00a0/g, ' '))}" target="_blank" rel="noopener">${ic.wa}<span>WhatsApp</span></a><a class="fc-tg" href="${TG}" target="_blank" rel="noopener" data-tgcopy>${ic.tg}<span>Telegram</span></a></div>
-     <div class="fc-f dt-m"><i></i><span class="fc-st">${esc(T(MSG.reply))}</span></div>
+     <div class="fc-f dt-m"><span class="fc-ar">←</span><span class="fc-st">${esc(T(MSG.reply))}</span></div>
    </div>`;
 function renderFooter(){
   $('#ft').innerHTML = `
    <h2>${esc(t('fH'))}</h2><p>${esc(t('fS'))}</p>
    <div class="cts">
-     <a class="ft-m" href="https://t.me/lenkka_solo" target="_blank" rel="noopener">${ic.tg}<span>Telegram</span></a>
-     <a class="ft-m" href="${WA}" target="_blank" rel="noopener">${ic.wa}<span>WhatsApp</span></a>
+     <a class="ft-m" href="https://t.me/lenkka_solo" target="_blank" rel="noopener"${DESK() ? ' data-tgcopy' : ''}>${ic.tg}<span>Telegram</span></a>
+     <a class="ft-m" href="${waHref()}" target="_blank" rel="noopener">${ic.wa}<span>WhatsApp</span></a>
      <button type="button" data-act="copy" title="${EMAIL}">${ic.mail}<span>Email<span class="mailTxt vh">${EMAIL}</span><small class="copyLbl"></small></span></button>
      <a class="ft-x" href="https://www.linkedin.com/in/lenkka-solo" target="_blank" rel="noopener">${ic.li}<span>LinkedIn</span></a>
      <a class="ft-x" href="https://www.behance.net/lenkka_solo" target="_blank" rel="noopener"><span>Behance</span></a>
@@ -3553,7 +3553,7 @@ document.addEventListener('click', e => {
   const wb = x.closest('[data-act="write"]'), wOpen = $('.wm-pop:not([hidden])');
   if(wb){ const pop = wb.nextElementSibling, open = pop.hidden; $$('.wm-pop').forEach(p => { p.hidden = true; p.previousElementSibling.setAttribute('aria-expanded', 'false'); }); if(open){ pop.hidden = false; wb.setAttribute('aria-expanded', 'true'); } return; }
   if(wOpen && !x.closest('.wm-pop')){ wOpen.hidden = true; wOpen.previousElementSibling.setAttribute('aria-expanded', 'false'); }
-  const tp = x.closest('[data-topic]'); if(tp){ msgTopic = tp.dataset.topic; const box = tp.closest('.ft-cmp'); if(box) box.outerHTML = composer(); return; }
+  const tp = x.closest('[data-topic]'); if(tp){ msgTopic = tp.dataset.topic; renderFooter(); return; }
   const tc = x.closest('[data-tgcopy]'); if(tc){ try { navigator.clipboard && navigator.clipboard.writeText(msgText().replace(/\u00a0/g, ' ')).then(() => { const st = $('.ft-cmp .fc-st'); if(st){ st.textContent = T(MSG.copied); setTimeout(() => { const s2 = $('.ft-cmp .fc-st'); if(s2) s2.textContent = T(MSG.reply); }, 2600); } }).catch(() => {}); } catch(err){} }
   const lg = x.closest('[data-lang]'); if(lg){ lang = lg.dataset.lang; store.set('v2lang', lang); document.documentElement.lang = lang; if(SITE){ const c = cur(); try { history.replaceState(null, '', c ? caseHref(c.id) : isAbout() ? aboutHref() : homeHref()); } catch(err){} } all(false); setTitle(); return; }
   if(x.closest('[data-act="mode"]')){ mode = mode === 'dark' ? 'light' : 'dark'; store.set('v2mode', mode); applyMode(); renderHeader(); renderSide(); $$('.ios').forEach(e => { e.classList.toggle('dk', mode === 'dark'); e.dispatchEvent(new Event('themesync')); }); return; }
