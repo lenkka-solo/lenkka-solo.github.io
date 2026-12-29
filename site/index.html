@@ -1374,6 +1374,9 @@ h1,h2,h3,p{margin:0}
 .wm-pop svg{width:18px;height:18px;flex:none}
 .sd-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sd-two .sd-cta svg{width:17px;height:17px}
+
+/* contacts at the end: with the side panel on screen (≥1080px) only the three ways to write stay; the rest lives in the panel */
+@media(min-width:1080px){#ft .cts .ft-x{display:none}}
 </style>
 
 <div class="frame"><div class="page">
@@ -1956,11 +1959,11 @@ function renderFooter(){
      <a href="https://t.me/lenkka_solo" target="_blank" rel="noopener">${ic.tg}<span>Telegram</span></a>
      <a href="${WA}" target="_blank" rel="noopener">${ic.wa}<span>WhatsApp</span></a>
      <button type="button" data-act="copy" title="${EMAIL}">${ic.mail}<span>Email<span class="mailTxt vh">${EMAIL}</span><small class="copyLbl"></small></span></button>
-     <a href="https://www.linkedin.com/in/lenkka-solo" target="_blank" rel="noopener">${ic.li}<span>LinkedIn</span></a>
-     <a href="https://www.behance.net/lenkka_solo" target="_blank" rel="noopener"><span>Behance</span></a>
-     <a href="https://dprofile.ru/lenkka_solo" target="_blank" rel="noopener"><span>Dprofile</span></a>
-     <a href="https://www.pinterest.com/lenkka_solo/" target="_blank" rel="noopener">${ic.pin}<span>Pinterest</span></a>
-     <a href="${CV()}" target="_blank" rel="noopener">${ic.doc}<span>${esc(t('cv'))}</span></a>
+     <a class="ft-x" href="https://www.linkedin.com/in/lenkka-solo" target="_blank" rel="noopener">${ic.li}<span>LinkedIn</span></a>
+     <a class="ft-x" href="https://www.behance.net/lenkka_solo" target="_blank" rel="noopener"><span>Behance</span></a>
+     <a class="ft-x" href="https://dprofile.ru/lenkka_solo" target="_blank" rel="noopener"><span>Dprofile</span></a>
+     <a class="ft-x" href="https://www.pinterest.com/lenkka_solo/" target="_blank" rel="noopener">${ic.pin}<span>Pinterest</span></a>
+     <a class="ft-x" href="${CV()}" target="_blank" rel="noopener">${ic.doc}<span>${esc(t('cv'))}</span></a>
    </div>
    <div class="end mono"><span>© 2026 ${esc(t('name'))}</span></div>`;
 }
