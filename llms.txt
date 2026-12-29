@@ -3,7 +3,7 @@
 > Product designer (UX/UI), seven years in design. I design data-heavy web platforms and dashboards, as well as mobile apps: from user flows to a design system. I build prototypes and small products in code with AI. Working remotely.
 
 - Site: https://lenkka-solo.github.io/ (English), https://lenkka-solo.github.io/ru/ (Russian)
-- Contact: Telegram https://t.me/lenkka_solo, email lenkka.solo@gmail.com
+- Contact: Telegram https://t.me/lenkka_solo, WhatsApp https://wa.me/79373792432, email lenkka.solo@gmail.com
 - CV: https://lenkka-solo.github.io/cv/Elena_Soloveva_CV_EN.pdf, https://lenkka-solo.github.io/cv/Elena_Soloveva_CV_RU.pdf
 
 ## About
@@ -37,4 +37,4 @@ More work:
 - What do you do? I’m a product designer (UX/UI). Most often I design data-heavy web platforms: dashboards, complex forms, workspaces for different roles. I also design mobile apps. I take a task from user flows and structure to a design system and developer handoff.
 - What is your experience? Seven years in design. I worked on government digital platforms for agriculture with dashboards (under NDA), on a travel insurance service and on websites. Now I’m growing my own product, Makefolk.
 - Do you only make mockups? No, I also build interactive prototypes and small products in code with AI. The prototypes in the cases on this site are clickable, and Makefolk I designed, built and launched myself.
-- How can I reach you? I work remotely. I’m looking for a permanent role in a product team or an agency and also consider project work. Telegram: @lenkka_solo, email: lenkka.solo@gmail.com.
+- How can I reach you? I work remotely. I’m looking for a permanent role in a product team or an agency and also consider project work. Telegram: @lenkka_solo, WhatsApp: +7 937 379-24-32, email: lenkka.solo@gmail.com.
