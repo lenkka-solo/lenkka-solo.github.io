@@ -1,0 +1,796 @@
+[
+ {
+  "id": "makefolk",
+  "name": "Makefolk",
+  "title": {
+   "ru": "Одна платформа вместо десятка вкладок: спроектировала, собрала с AI и запустила сама",
+   "en": "One workspace instead of a dozen tabs: designed, built with AI and launched solo"
+  },
+  "tags": {
+   "ru": [
+    "Web и mobile",
+    "SaaS",
+    "AI в процессе"
+   ],
+   "en": [
+    "Web and mobile",
+    "SaaS",
+    "AI in the process"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Автор: продукт, UX/UI, айдентика, сборка",
+     "en": "Founder: product, UX/UI, identity, build"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Web и мобильная версия, две темы",
+     "en": "Web and mobile, two themes"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    {
+     "ru": "2026, развивается",
+     "en": "2026, ongoing"
+    }
+   ],
+   [
+    {
+     "ru": "Статус",
+     "en": "Status"
+    },
+    {
+     "ru": "Запущен, makefolk.app",
+     "en": "Live at makefolk.app"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "У дизайнера-фрилансера рабочий день разложен по десятку сервисов, и общей картины нет. Я собрала рабочее место, где виден весь путь проекта: от брифа до оплаты.",
+   "en": "A freelance designer’s day is spread across a dozen services, and nothing shows the whole picture. I built a workspace that shows a project’s whole path, from the brief to the payment."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "home",
+    "cap": {
+     "ru": "День начинается с ясной картины",
+     "en": "The day starts with a clear picture"
+    },
+    "f": "04-home",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Главная целиком и крупные блоки: проекты, задачи на сегодня и финансы.",
+     "en": "Full home screen with enlarged blocks: projects, today’s tasks and finances."
+    }
+   },
+   {
+    "k": "project",
+    "cap": {
+     "ru": "Проект открывается с задач",
+     "en": "A project opens on its tasks"
+    },
+    "f": "05-project",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Доска задач, холст и вкладка «О проекте» одного проекта.",
+     "en": "Task board, canvas and the About tab of the same project."
+    }
+   },
+   {
+    "k": "docs",
+    "cap": {
+     "ru": "Документы из одной основы",
+     "en": "Documents from one foundation"
+    },
+    "f": "13-docs",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Вкладка «Документы», лист коммерческого предложения и страница проекта для клиента.",
+     "en": "The Documents tab, a proposal sheet and the client-facing project page."
+    }
+   },
+   {
+    "k": "mobile",
+    "cap": {
+     "ru": "Не только за столом",
+     "en": "Not only at the desk"
+    },
+    "f": "08-mobile",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Четыре мобильных экрана: главная, проекты и задачи, задачи проекта и финансы.",
+     "en": "Four mobile views: home, projects and tasks, project tasks and finances."
+    }
+   }
+  ],
+  "proto": {
+   "ru": "https://makefolk.app/demo?lang=ru",
+   "en": "https://makefolk.app/demo?lang=en"
+  },
+  "ext": {
+   "ru": "https://dprofile.ru/case/199501/makefolk-platforma-dlia-dizainerov-uxui-i-aidentika",
+   "en": "https://www.behance.net/gallery/258198927/Makefolk-Design-Workspace-UXUI-Branding"
+  },
+  "cw": 2400,
+  "ch": 1290
+ },
+ {
+  "id": "racemo",
+  "name": "Racemo",
+  "title": {
+   "ru": "День сбора для каждого участка: веб для энолога и телефон для агронома",
+   "en": "The harvest day for every plot: a web app for the winemaker and a phone app for the agronomist"
+  },
+  "tags": {
+   "ru": [
+    "Web и mobile",
+    "Агротех",
+    "Дашборды"
+   ],
+   "en": [
+    "Web & Mobile",
+    "AgTech",
+    "Dashboards"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Продуктовый дизайнер",
+     "en": "Product designer"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Веб, iOS",
+     "en": "Web, iOS"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Статус",
+     "en": "Status"
+    },
+    {
+     "ru": "Кликабельный прототип",
+     "en": "Clickable prototype"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "Пробы записаны в тетради, прогноз в другом приложении, бригада и баки в таблице. Цель: подсказать винодельне, в какой день собирать каждый участок, и свести зрелость, риски и план сбора в одну картину.",
+   "en": "Samples live in a notebook, the forecast in another app, the crew and tanks in a spreadsheet. The goal: tell a winery which day to harvest each plot and bring ripeness, risks and the harvest plan into one picture."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "overview",
+    "cap": {
+     "ru": "Все хозяйство на одном экране",
+     "en": "The whole estate on one screen"
+    },
+    "f": "05-overview",
+    "w": 2400,
+    "h": 2091,
+    "alt": {
+     "ru": "Экран обзора: гроздь с показателями, список участков по порядку сбора, погода, пятна на листьях и влага.",
+     "en": "The overview screen: the cluster with its readings, plots in harvest order, weather, leaf spots and moisture."
+    }
+   },
+   {
+    "k": "compare",
+    "cap": {
+     "ru": "Карта с тремя слоями",
+     "en": "A map with three layers"
+    },
+    "f": "06-compare",
+    "w": 2400,
+    "h": {
+     "ru": 1936,
+     "en": 1937
+    },
+    "alt": {
+     "ru": "Карта хозяйства из восьми участков и сравнение участков Сорра и Валле.",
+     "en": "The estate map with eight plots and a comparison of the Sorra and Valle plots."
+    }
+   },
+   {
+    "k": "plan",
+    "cap": {
+     "ru": "План, который видит накладки",
+     "en": "A plan that sees clashes"
+    },
+    "f": "08-plan",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "План сбора: полосы участков по дням, загрузка бригады и заполнение баков.",
+     "en": "The harvest plan: plot bars by day, crew load and tank fill."
+    }
+   },
+   {
+    "k": "phone",
+    "cap": {
+     "ru": "Телефон агронома",
+     "en": "The agronomist’s phone"
+    },
+    "f": "09-phone",
+    "w": 2400,
+    "h": {
+     "ru": 3149,
+     "en": 3148
+    },
+    "alt": {
+     "ru": "Семь экранов телефона: дела на сегодня, обход ряда, сканер листа, проба, карта рядом, участок и счетчик ящиков.",
+     "en": "Seven phone screens: today’s tasks, row walk, leaf scanner, sample, map nearby, plot and crate counter."
+    }
+   }
+  ],
+  "proto": "https://lenkka-solo.github.io/racemo-app/",
+  "ext": {
+   "ru": "https://dprofile.ru/case/203897/racemo-platforma-umnogo-vinogradnika-uxui",
+   "en": "https://www.behance.net/gallery/260015127/Racemo-Smart-Vineyard-Platform-UXUI"
+  },
+  "cw": 2400,
+  "ch": 1509
+ },
+ {
+  "id": "lalo",
+  "name": "Lalo",
+  "title": {
+   "ru": "Разговорный английский с AI: говоришь вслух, а ошибки разбираешь потом",
+   "en": "Spoken English with AI: say it out loud first, go over mistakes later"
+  },
+  "tags": {
+   "ru": [
+    "Mobile App",
+    "EdTech",
+    "Айдентика"
+   ],
+   "en": [
+    "Mobile App",
+    "EdTech",
+    "Identity"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Продуктовый дизайнер",
+     "en": "Product designer"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    "iOS"
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Объем",
+     "en": "Scope"
+    },
+    {
+     "ru": "40 экранов, RU и EN",
+     "en": "40 screens, EN and RU"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "Человек годами учит английский, понимает фильмы и письма, а в живом разговоре замолкает. Цель: дать место, где можно говорить вслух каждый день, ошибаться без свидетелей и видеть, что именно поправить.",
+   "en": "People study English for years, follow films and emails, and still go quiet in a live conversation. The goal: give people a place to speak out loud every day, get things wrong with no one watching and see exactly what to fix."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "path",
+    "cap": {
+     "ru": "Один вечер по кругу",
+     "en": "One evening in a loop"
+    },
+    "f": "04-path",
+    "w": 2400,
+    "h": 1406,
+    "alt": {
+     "ru": "Шесть экранов одного вечера: цель, уровень, план, разговор, разбор и карточки.",
+     "en": "Six screens of one evening: goal, level, plan, talk, review and cards."
+    }
+   },
+   {
+    "k": "help",
+    "cap": {
+     "ru": "Помощь по просьбе",
+     "en": "Help on request"
+    },
+    "f": "07-help",
+    "w": 2400,
+    "h": 1337,
+    "alt": {
+     "ru": "Четыре подсказки во время разговора: цель на виду, та же мысль проще, готовая фраза и кнопка микрофона.",
+     "en": "Four kinds of help during a talk: the goal in sight, the same thought made simpler, a ready phrase and the mic button."
+    }
+   },
+   {
+    "k": "review",
+    "cap": {
+     "ru": "Ошибки видно на волне",
+     "en": "Mistakes on the wave"
+    },
+    "f": "08-review",
+    "w": 2400,
+    "h": 1646,
+    "alt": {
+     "ru": "Разбор разговора: красные места на волне, исправленная фраза и два экрана приложения.",
+     "en": "Talk review: red spots on the wave, a corrected phrase and two app screens."
+    }
+   },
+   {
+    "k": "phones",
+    "cap": {
+     "ru": "Экраны приложения",
+     "en": "App screens"
+    },
+    "f": "19-phones",
+    "w": 2400,
+    "h": 1543,
+    "alt": {
+     "ru": "Три телефона с экранами Lalo: план дня, разговор и уровень.",
+     "en": "Three phones with Lalo screens: the daily plan, a talk and the level."
+    }
+   }
+  ],
+  "proto": null,
+  "ext": {
+   "ru": "https://www.behance.net/gallery/260431785/Lalo-English-Speaking-App-UXUI-Branding",
+   "en": "https://www.behance.net/gallery/260431785/Lalo-English-Speaking-App-UXUI-Branding"
+  },
+  "cw": 2400,
+  "ch": 1474
+ },
+ {
+  "id": "circa",
+  "name": "Circa",
+  "title": {
+   "ru": "Прогноз энергии по часам: сон, пульс и привычки на одной шкале дня",
+   "en": "An hour-by-hour energy forecast: sleep, heart rate and habits on one dial of the day"
+  },
+  "tags": {
+   "ru": [
+    "Web и mobile",
+    "Здоровье",
+    "Дашборды"
+   ],
+   "en": [
+    "Web & Mobile",
+    "Health",
+    "Dashboards"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Продуктовый дизайнер",
+     "en": "Product designer"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Веб, iOS",
+     "en": "Web, iOS"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Объем",
+     "en": "Scope"
+    },
+    {
+     "ru": "51 экран, RU и EN",
+     "en": "51 screens, EN and RU"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "Трекеры сна и пульса показывают то, что уже случилось, а когда браться за сложную работу, человек решает наугад. Цель: превратить сон, пульс и привычки в прогноз энергии на каждый час и довести его до одного решения на день.",
+   "en": "Sleep and heart rate trackers show what has already happened, and when to take on hard work is still a guess. The goal: turn sleep, heart rate and habits into an energy forecast for every hour and bring it down to one decision for the day."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "dashboard",
+    "cap": {
+     "ru": "Весь день на одном экране",
+     "en": "The whole day on one screen"
+    },
+    "f": "05-dashboard",
+    "w": 2400,
+    "h": 1509,
+    "alt": {
+     "ru": "Главный экран Circa на ноутбуке: энергия сейчас 87, окно глубокой работы с 11:00 до 13:00.",
+     "en": "The Circa main screen on a laptop: energy now 87, a deep work window from 11:00 to 13:00."
+    }
+   },
+   {
+    "k": "days",
+    "cap": {
+     "ru": "Один прогноз, три дня",
+     "en": "One forecast, three days"
+    },
+    "f": "06-days",
+    "w": 2400,
+    "h": 1310,
+    "alt": {
+     "ru": "Телефон с экраном дня и три карточки: вчера, сегодня и завтра.",
+     "en": "A phone with the day screen and three cards: yesterday, today and tomorrow."
+    }
+   },
+   {
+    "k": "why",
+    "cap": {
+     "ru": "Прогноз объясняет себя",
+     "en": "A forecast that explains itself"
+    },
+    "f": "07-why",
+    "w": 2400,
+    "h": 1337,
+    "alt": {
+     "ru": "Кольцо прогноза и факторы окна 11:00–13:00: сон, вариабельность пульса и долг сна.",
+     "en": "The forecast ring and the factors behind the 11:00–13:00 window: sleep, HRV and sleep debt."
+    }
+   },
+   {
+    "k": "mobile",
+    "cap": {
+     "ru": "Приложение",
+     "en": "The app"
+    },
+    "f": "14-mobile",
+    "w": 2400,
+    "h": 1275,
+    "alt": {
+     "ru": "Мобильные экраны Circa веером на темном фоне.",
+     "en": "Circa mobile screens fanned out on a dark background."
+    }
+   }
+  ],
+  "proto": null,
+  "ext": {
+   "ru": "",
+   "en": "https://www.behance.net/gallery/260314487/Circa-Energy-Forecast-Dashboard-UXUI"
+  },
+  "cw": 2400,
+  "ch": 1474
+ },
+ {
+  "id": "trainers",
+  "name": {
+   "ru": "Тренажёры для ума",
+   "en": "Brain Trainers"
+  },
+  "title": {
+   "ru": "От отдельных игр к плану тренировок: новый сценарий, дизайн-система и 55 экранов для школьников 1–11 классов",
+   "en": "From separate games to a training plan: a new user journey, a design system and 55 screens for students in grades 1–11"
+  },
+  "tags": {
+   "ru": [
+    "Web и Mobile",
+    "EdTech",
+    "B2C"
+   ],
+   "en": [
+    "Web & Mobile",
+    "EdTech",
+    "B2C"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "UX/UI: от аудита до UI-кита",
+     "en": "UX/UI: from audit to UI kit"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Web, Mobile, Admin, лендинг",
+     "en": "Web, Mobile, Admin, landing page"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Статус",
+     "en": "Status"
+    },
+    {
+     "ru": "Редизайн и UI-кит",
+     "en": "Redesign and UI kit"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "Онлайн-тренажёры для школьников развивают память, внимание и мышление. Игры в сервисе были, а пути между ними не было.",
+   "en": "The online trainers for school students build memory, attention and thinking. The service had games, but no path between them."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "journey",
+    "cap": {
+     "ru": "Диагностика ведёт ребёнка дальше",
+     "en": "The assessment leads the child forward"
+    },
+    "f": "09-journey",
+    "w": 2400,
+    "h": 1564,
+    "alt": {
+     "ru": "Диагностика ведёт ребёнка дальше",
+     "en": "The assessment leads the child forward"
+    }
+   },
+   {
+    "k": "account",
+    "cap": {
+     "ru": "Следующий тест уже на главной",
+     "en": "The next test is right on the home screen"
+    },
+    "f": "10-account",
+    "w": 2400,
+    "h": {
+     "ru": 1748,
+     "en": 1750
+    },
+    "alt": {
+     "ru": "Следующий тест уже на главной",
+     "en": "The next test is right on the home screen"
+    }
+   },
+   {
+    "k": "catalog",
+    "cap": {
+     "ru": "Сначала то, что подобрано для ребёнка",
+     "en": "The child’s picks come first"
+    },
+    "f": "11-catalog",
+    "w": 2400,
+    "h": 1438,
+    "alt": {
+     "ru": "Сначала то, что подобрано для ребёнка",
+     "en": "The child's picks come first"
+    }
+   },
+   {
+    "k": "mobile",
+    "cap": {
+     "ru": "На телефоне первым идёт задание на сегодня",
+     "en": "On a phone, today’s task comes first"
+    },
+    "f": "22-mobile",
+    "w": 2400,
+    "h": 1455,
+    "alt": {
+     "ru": "На телефоне первым идёт задание на сегодня",
+     "en": "On a phone, today's task comes first"
+    }
+   }
+  ],
+  "proto": null,
+  "ext": {
+   "ru": "https://dprofile.ru/case/201502/trenazery-dlia-uma-redizain-edtech-platformy",
+   "en": "https://www.behance.net/gallery/259006155/Brain-Trainers-EdTech-Platform-Redesign-UXUI"
+  },
+  "cw": 2400,
+  "ch": 1877
+ },
+ {
+  "id": "klaris",
+  "name": "Klaris",
+  "title": {
+   "ru": "21 модуль фармпроизводства в одном спокойном интерфейсе: от сигнала датчика до подписанной записи",
+   "en": "21 modules of a pharma plant in one calm interface: from a sensor signal to a signed record"
+  },
+  "tags": {
+   "ru": [
+    "Web",
+    "Фарма",
+    "B2B",
+    "Дашборды"
+   ],
+   "en": [
+    "Web",
+    "Pharma",
+    "B2B",
+    "Dashboards"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Продуктовый дизайнер: дизайн и сборка",
+     "en": "Product designer: design and build"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Веб",
+     "en": "Web"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Статус",
+     "en": "Status"
+    },
+    {
+     "ru": "Прототип в коде",
+     "en": "Coded prototype"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "На фармпроизводстве мониторинг чистых помещений, задачи по качеству, допуски и обучение часто живут в разных системах и таблицах. Klaris собирает их в одно пространство и превращает плотные операционные данные в спокойный интерфейс.",
+   "en": "In pharma production, cleanroom monitoring, quality tasks, access and training often live in separate systems and spreadsheets. Klaris brings them into one workspace and turns dense operational data into a calm interface."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "analytics",
+    "cap": {
+     "ru": "От аналитики сразу к действию",
+     "en": "From insight straight to action"
+    },
+    "f": "07-analytics",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Общий экран аналитики, индекс чистоты и карточки показателей.",
+     "en": "Analytics dashboard with the cleanliness index and key metric cards."
+    }
+   },
+   {
+    "k": "signal",
+    "cap": {
+     "ru": "От сигнала к решению",
+     "en": "From signal to resolution"
+    },
+    "f": "04-signal",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Аналитика, мониторинг зоны, проверка отклонения и назначение задачи.",
+     "en": "Analytics, zone monitoring, deviation review and task assignment."
+    }
+   },
+   {
+    "k": "sample",
+    "cap": {
+     "ru": "От пробы к подписанному результату",
+     "en": "From sample to signed result"
+    },
+    "f": "05-sample",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Реестр проб, сроки лабораторных тестов и статусы протоколов.",
+     "en": "Sample register, lab turnaround times and document statuses."
+    }
+   },
+   {
+    "k": "mobile",
+    "cap": {
+     "ru": "Тот же контекст на телефоне",
+     "en": "The same context on a phone"
+    },
+    "f": "11-mobile",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Задачи, QR-пропуск и график смен в мобильном интерфейсе.",
+     "en": "Mobile tasks, QR pass and shift schedule."
+    }
+   }
+  ],
+  "proto": "https://lenkka-solo.github.io/klaris/",
+  "ext": "https://www.behance.net/gallery/255685027/Klaris-Pharmaceutical-Operations-Platform-UXUI",
+  "cw": 2400,
+  "ch": 1290
+ }
+]

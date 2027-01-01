@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Елена Соловьева — презентация для собеседований</title>
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#FFFFFF; --tile:#F3F3F1; --line:#E6E6E1; --ghost:#D9D9D3; --ink:#121211; --muted:#6B6B64; --faint:#9D9D95;
+  --inv:#121211; --on-inv:#FFFFFF; --inv-muted:#A4A49D; --ok:#1E9B5E; --lime:#D4F34A;
+  --sans:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --R:20px; --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:#ECECE8;color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono)}
+.nw{white-space:nowrap}
+
+/* stage: a 1600×900 slide scaled to fit, controls underneath */
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.frame{position:relative;width:calc(1600px * var(--k));height:calc(900px * var(--k));flex:none}
+.deck{position:absolute;left:0;top:0;width:1600px;height:900px;transform:scale(var(--k));transform-origin:0 0;border-radius:28px;overflow:hidden;background:var(--bg);box-shadow:0 30px 80px -40px rgba(18,18,17,.35),0 0 0 1px rgba(18,18,17,.05)}
+.slide{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s .55s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease),transform .55s var(--ease),visibility 0s}
+.slide.back{transform:translateX(-24px)}
+.bar{position:relative;display:flex;align-items:center;gap:6px;height:44px;padding:0 6px;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(18,18,17,.04),0 0 0 1px rgba(18,18,17,.06);flex:none}
+.bar button,.bar a{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;min-width:34px;padding:0 11px;border-radius:10px;font:500 14px/1 var(--sans);color:var(--ink)}
+.bar button:hover,.bar a:hover{background:var(--tile)}
+.bar svg{width:17px;height:17px}
+.bar .cnt{min-width:74px;font:500 13px/1 var(--mono);color:var(--muted);text-align:center}
+.bar .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
+.bar .lg{padding:3px;gap:2px;background:var(--tile);border-radius:10px;height:34px}
+.bar .lg button{height:28px;min-width:38px;padding:0 9px;border-radius:8px;font:500 12px/1 var(--mono);color:var(--muted)}
+.bar .lg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(18,18,17,.12)}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(18,18,17,.06);z-index:5}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .5s var(--ease)}
+
+/* shared slide parts */
+.top{display:flex;justify-content:space-between;align-items:center;font:500 14px/1 var(--mono);color:var(--faint);letter-spacing:.02em;flex:none}
+.top b{font-weight:500;color:var(--muted)}
+.lab{display:inline-flex;align-items:center;gap:10px;font:500 15px/1.2 var(--sans);color:var(--muted)}
+.lab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.h1{font-size:80px;line-height:1.02;letter-spacing:-.045em}
+.h2{font-size:52px;line-height:1.06}
+.h3{font-size:26px;line-height:1.2;letter-spacing:-.02em}
+.lead{font-size:24px;line-height:1.45;color:var(--muted);letter-spacing:-.01em}
+.p{font-size:20px;line-height:1.55;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 15px;border-radius:999px;background:var(--tile);font:400 16px/1 var(--sans);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 24px;border-radius:14px;background:var(--inv);color:var(--on-inv);font:500 18px/1 var(--sans);transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn svg{width:19px;height:19px}
+.pill{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 13px;border-radius:999px;background:var(--tile);font:500 16px/1 var(--sans)}
+.pill i{width:9px;height:9px;border-radius:50%;background:#3FC46A;box-shadow:0 0 0 4px rgba(63,196,106,.18)}
+.img{border-radius:var(--R);overflow:hidden;background:var(--tile)}
+.img img{width:100%;height:100%;object-fit:cover}
+
+/* cover */
+.s-cover{padding:0;flex-direction:row}
+.s-cover .cl{flex:1;display:flex;flex-direction:column;padding:64px 56px 56px 72px;min-width:0}
+.s-cover .who{display:flex;align-items:center;gap:16px}
+.s-cover .who img{width:64px;height:64px;border-radius:18px;object-fit:cover}
+.s-cover .who b{display:block;font:500 22px/1.2 var(--sans);letter-spacing:-.02em}
+.s-cover .who span{font-size:16px;color:var(--muted)}
+.s-cover .h1{margin-top:auto;max-width:9.6em}
+.s-cover .lead{margin-top:26px;max-width:22em}
+.s-cover .row{display:flex;align-items:center;gap:18px;margin-top:34px}
+.s-cover .cts{display:flex;gap:28px;margin-top:auto;padding-top:40px;font:400 15px/1 var(--mono);color:var(--muted)}
+.s-cover .cr{flex:none;width:720px;padding:28px 28px 28px 0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px}
+.s-cover .cr .img{position:relative}
+.s-cover .cr .img span{position:absolute;left:14px;bottom:14px;height:30px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.86);font:500 14px/1 var(--sans);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* agenda */
+.ag{display:grid;grid-template-columns:1fr 1.25fr;gap:72px;flex:1;margin-top:48px}
+.ag .h2{max-width:8em}
+.ag ol{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ag li button{width:100%;display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:8px;padding:26px 4px;border-bottom:1px solid var(--line);text-align:left;transition:padding .3s var(--ease)}
+.ag li button:hover{padding-left:16px}
+.ag li em{font:500 15px/1 var(--mono);font-style:normal;color:var(--faint)}
+.ag li b{font:500 30px/1.1 var(--sans);letter-spacing:-.03em}
+.ag li span{font-size:17px;color:var(--muted)}
+
+/* about */
+.ab{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;flex:1;margin-top:44px}
+.ab .h2{max-width:12em}
+.ab .txt{margin-top:28px;display:flex;flex-direction:column;gap:16px;max-width:34em}
+.ab .cards{display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
+.ab .card{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:20px;padding:26px 30px;border-radius:var(--R);background:var(--tile)}
+.ab .card b{font:500 44px/1 var(--sans);letter-spacing:-.045em}
+.ab .card b.sm{font-size:28px;line-height:1.1;letter-spacing:-.03em}
+.ab .card span{font-size:18px;line-height:1.4;color:var(--muted)}
+.ab .card.dk{background:var(--inv);color:var(--on-inv)}
+.ab .card.dk span{color:var(--inv-muted)}
+
+/* experience */
+.ex{display:grid;grid-template-columns:1fr 440px;gap:40px;flex:1;margin-top:40px;min-height:0}
+.gn{display:flex;flex-direction:column}
+.gn .ax{display:grid;grid-template-columns:300px 1fr;font:500 13px/1 var(--mono);color:var(--faint);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.gn .ax div{position:relative;height:14px}
+.gn .ax div span{position:absolute;top:0;transform:translateX(-50%)}
+.gn .rw{display:grid;grid-template-columns:300px 1fr;align-items:center;min-height:66px;border-bottom:1px solid var(--line);text-align:left;width:100%;transition:background .25s}
+.gn .rw:hover{background:#FAFAF8}
+.gn .rw .nm b{display:block;font:500 19px/1.2 var(--sans);letter-spacing:-.02em}
+.gn .rw .nm span{font-size:14px;color:var(--muted)}
+.gn .rw .tr{position:relative;height:100%;background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100% / 6) 100%}
+.gn .rw .tr i{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:999px;background:var(--ghost);transition:background .3s,height .3s,margin .3s}
+.gn .rw[aria-pressed="true"] .tr i{background:var(--ink);height:20px;margin-top:-10px}
+.gn .rw .tr i.now{background:repeating-linear-gradient(90deg,var(--ghost) 0 8px,transparent 8px 12px)}
+.gn .rw[aria-pressed="true"] .tr i.now{background:linear-gradient(90deg,var(--ink) 70%,rgba(18,18,17,.25))}
+.xd{border-radius:24px;background:var(--inv);color:var(--on-inv);padding:32px;display:flex;flex-direction:column;gap:14px}
+.xd .mono{font-size:14px;color:var(--inv-muted)}
+.xd h3{font-size:32px;line-height:1.1}
+.xd .rl{font-size:18px;color:var(--inv-muted)}
+.xd p{font-size:18px;line-height:1.55;color:#DCDCD6}
+.xd .nda{align-self:flex-start;height:28px;display:inline-flex;align-items:center;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.1);font:500 13px/1 var(--mono);color:#fff}
+
+/* NDA slide */
+.nd{display:grid;grid-template-columns:1fr 1fr;gap:64px;flex:1;margin-top:44px}
+.nd ul{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.nd li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:20px 0;border-bottom:1px solid var(--line);font-size:21px;line-height:1.4}
+.nd li em{font:500 14px/1.9 var(--mono);font-style:normal;color:var(--faint)}
+.nd .note{margin-top:28px;padding:22px 24px;border-radius:18px;background:var(--tile);font-size:18px;line-height:1.5;color:var(--muted)}
+
+/* cases overview */
+.cv{flex:1;display:grid;gap:18px;margin-top:36px;min-height:0}
+.cv button{display:flex;flex-direction:column;gap:12px;text-align:left;min-height:0}
+.cv .img{flex:1;min-height:0;transition:transform .35s var(--ease)}
+.cv button:hover .img{transform:translateY(-4px)}
+.cv b{font:500 20px/1.2 var(--sans);letter-spacing:-.02em}
+.cv span{font-size:15px;color:var(--muted)}
+
+/* case opener */
+.co{display:grid;grid-template-columns:600px 1fr;gap:48px;flex:1;margin-top:36px;min-height:0}
+.co .l{display:flex;flex-direction:column;min-height:0}
+.co .h2{font-size:42px;line-height:1.1}
+.co .tsk{margin-top:24px}
+.co .tsk small{display:block;font:500 14px/1 var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.co .fx{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}
+.co .fx dt{font:500 13px/1 var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.co .fx dd{margin-top:7px;font-size:17px;line-height:1.35}
+.co .bts{display:flex;gap:10px;margin-top:24px}
+.co .r{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
+.co .r .img{width:100%;max-height:100%;flex:none}
+.co .r .chips{justify-content:flex-end}
+
+/* decisions: tabs + screen */
+.dc{display:grid;grid-template-columns:420px 1fr;gap:40px;flex:1;margin-top:30px;min-height:0}
+.dc .tabs{display:flex;flex-direction:column;gap:8px}
+.dc .tabs button{display:grid;grid-template-columns:44px 1fr;gap:6px;align-items:start;padding:18px 18px;border-radius:16px;text-align:left;transition:background .25s}
+.dc .tabs button:hover{background:#FAFAF8}
+.dc .tabs button[aria-selected="true"]{background:var(--tile)}
+.dc .tabs em{font:500 14px/1.6 var(--mono);font-style:normal;color:var(--faint)}
+.dc .tabs b{font:500 20px/1.3 var(--sans);letter-spacing:-.02em}
+.dc .tabs button[aria-selected="true"] em{color:var(--ink)}
+.dc .scr{display:flex;flex-direction:column;gap:14px;min-height:0}
+.dc .scr .img{flex:1;min-height:0;position:relative}
+.dc .scr .img{background:none;border-radius:0;overflow:visible}
+.dc .scr .img img{position:absolute;inset:0;margin:auto auto auto 0;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:var(--R);opacity:0;transition:opacity .35s var(--ease)}
+.dc .scr .img img.on{opacity:1}
+.dc .scr p{font-size:18px;line-height:1.5;color:var(--muted);min-height:3em;max-width:46em}
+
+/* approach & AI */
+.ap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;margin-top:40px}
+.ap .card{display:flex;flex-direction:column;padding:32px;border-radius:24px;background:var(--tile)}
+.ap .card em{font:500 56px/1 var(--mono);font-style:normal;color:var(--ghost);letter-spacing:-.04em}
+.ap .card.dk em{color:#3A3A37}
+.ap .card h3{margin-top:auto;font-size:30px;line-height:1.1}
+.ap .card p{margin-top:14px;font-size:19px;line-height:1.5;color:var(--muted)}
+.ap .card.dk{background:var(--inv);color:var(--on-inv)}
+.ap .card.dk p{color:var(--inv-muted)}
+.ai{display:grid;grid-template-columns:1fr 1fr;gap:64px;flex:1;margin-top:40px}
+.ai ul{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.ai li{padding:20px 0;border-bottom:1px solid var(--line)}
+.ai li b{display:block;font:500 22px/1.2 var(--sans);letter-spacing:-.02em}
+.ai li span{display:block;margin-top:6px;font-size:18px;line-height:1.5;color:var(--muted)}
+
+/* final */
+.s-end{background:#0B0B0C;color:#fff;background-image:radial-gradient(70% 60% at 85% 110%,rgba(212,243,74,.16),transparent 60%),radial-gradient(60% 60% at 0% 0%,rgba(255,255,255,.06),transparent 60%)}
+.s-end .top{color:#6F6F69}.s-end .top b{color:#A4A49D}
+.en{display:grid;grid-template-columns:1fr 360px;gap:64px;flex:1;margin-top:40px;align-items:end}
+.en .h1{font-size:96px}
+.en .lead{color:#A4A49D;margin-top:24px;max-width:24em}
+.en .cts{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin-top:44px;font:400 19px/1.3 var(--mono)}
+.en .cts dt{color:#6F6F69}
+.en .qr{padding:24px;border-radius:24px;background:#fff;color:#121211;display:flex;flex-direction:column;gap:14px}
+.en .qr svg{width:100%;height:auto}
+.en .qr span{font:500 15px/1.3 var(--mono);text-align:center;color:#6B6B64}
+
+/* overview of all slides */
+.ov{position:fixed;inset:0;z-index:40;background:rgba(236,236,232,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:auto;padding:max(28px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) 28px max(28px,env(safe-area-inset-left))}
+.ov[hidden]{display:none}
+.ov header{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto 20px;font:500 20px/1.2 var(--sans);letter-spacing:-.02em}
+.ov .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;max-width:1400px;margin:0 auto}
+.ov .grid button{display:flex;flex-direction:column;gap:8px;text-align:left;padding:10px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(18,18,17,.06)}
+.ov .grid button[aria-current="true"]{box-shadow:0 0 0 2px var(--ink)}
+.ov .grid em{font:500 12px/1 var(--mono);font-style:normal;color:var(--faint)}
+.ov .grid b{font:500 15px/1.3 var(--sans)}
+.ov .x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(18,18,17,.08)}
+
+/* pick cases for the role */
+.pk{position:fixed;z-index:45;right:max(16px,env(safe-area-inset-right));bottom:74px;width:min(360px,calc(100vw - 32px));padding:18px;border-radius:20px;background:#fff;box-shadow:0 24px 60px -20px rgba(18,18,17,.35),0 0 0 1px rgba(18,18,17,.06)}
+.pk[hidden]{display:none}
+.pk h4{font:500 17px/1.2 var(--sans);letter-spacing:-.02em}
+.pk p{margin-top:4px;font-size:13px;line-height:1.4;color:var(--muted)}
+.pk ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:2px}
+.pk li button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 10px;border-radius:12px;font:400 15px/1.2 var(--sans);text-align:left}
+.pk li button:hover{background:var(--tile)}
+.pk .sw{flex:none;position:relative;width:40px;height:24px;border-radius:999px;background:var(--ghost);transition:background .25s}
+.pk .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.pk button[aria-checked="true"] .sw{background:var(--ink)}
+.pk button[aria-checked="true"] .sw::after{transform:translateX(16px)}
+.pk hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+
+@media (max-width:720px){.bar span[data-t]{display:none}.bar [data-act=notes],.bar [data-act=fs]{display:none}.bar .cnt{min-width:60px}}
+
+/* presenter window */
+.pv{display:none}
+body.presenter{overflow:auto;background:#0B0B0C;color:#F2F2EF}
+body.presenter .stage,body.presenter .ov,body.presenter .pk{display:none!important}
+body.presenter .pv{display:grid;grid-template-columns:1fr 340px;gap:24px;min-height:100vh;padding:28px}
+.pv .cur small,.pv .nx small{font:500 12px/1 var(--mono);color:#6F6F69;text-transform:uppercase;letter-spacing:.08em}
+.pv .cur h2{margin-top:10px;font:500 30px/1.15 var(--sans);letter-spacing:-.03em}
+.pv ul{margin-top:22px;padding-left:22px;display:flex;flex-direction:column;gap:14px;font-size:24px;line-height:1.45}
+.pv .side{display:flex;flex-direction:column;gap:16px}
+.pv .box{padding:18px;border-radius:18px;background:#171718}
+.pv .tm{font:500 44px/1 var(--mono)}
+.pv .nx b{display:block;margin-top:8px;font:500 18px/1.3 var(--sans)}
+.pv .ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pv .ctl button{height:56px;border-radius:14px;background:#F2F2EF;color:#121211;font:500 17px/1 var(--sans)}
+.pv .ctl button+button{background:#262628;color:#F2F2EF}
+.pv .hint{font-size:13px;line-height:1.5;color:#6F6F69}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="frame" id="frame"><div class="deck" id="deck" aria-live="polite"></div></div>
+  <nav class="bar" aria-label="Навигация по презентации">
+    <button type="button" data-act="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <span class="cnt" id="cnt">01 / 01</span>
+    <button type="button" data-act="next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    <span class="sep"></span>
+    <button type="button" data-act="overview" id="b-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-t="all"></span></button>
+    <button type="button" data-act="pick" id="b-pk" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-t="pick"></span></button>
+    <button type="button" data-act="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg><span data-t="notes"></span></button>
+    <span class="sep"></span>
+    <div class="lg" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+    <button type="button" data-act="fs" aria-label="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+</div>
+<div class="ov" id="ov" hidden></div>
+<div class="pk" id="pk" hidden></div>
+<div class="pv" id="pv"></div>
+
+<script>
+(() => {
+const CASES = [
+ {
+  "id": "makefolk",
+  "name": "Makefolk",
+  "title": {
+   "ru": "Одна платформа вместо десятка вкладок: спроектировала, собрала с AI и запустила сама",
+   "en": "One workspace instead of a dozen tabs: designed, built with AI and launched solo"
+  },
+  "tags": {
+   "ru": [
+    "Web и mobile",
+    "SaaS",
+    "AI в процессе"
+   ],
+   "en": [
+    "Web and mobile",
+    "SaaS",
+    "AI in the process"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Автор: продукт, UX/UI, айдентика, сборка",
+     "en": "Founder: product, UX/UI, identity, build"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Web и мобильная версия, две темы",
+     "en": "Web and mobile, two themes"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    {
+     "ru": "2026, развивается",
+     "en": "2026, ongoing"
+    }
+   ],
+   [
+    {
+     "ru": "Статус",
+     "en": "Status"
+    },
+    {
+     "ru": "Запущен, makefolk.app",
+     "en": "Live at makefolk.app"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "У дизайнера-фрилансера рабочий день разложен по десятку сервисов, и общей картины нет. Я собрала рабочее место, где виден весь путь проекта: от брифа до оплаты.",
+   "en": "A freelance designer’s day is spread across a dozen services, and nothing shows the whole picture. I built a workspace that shows a project’s whole path, from the brief to the payment."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "home",
+    "cap": {
+     "ru": "День начинается с ясной картины",
+     "en": "The day starts with a clear picture"
+    },
+    "f": "04-home",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Главная целиком и крупные блоки: проекты, задачи на сегодня и финансы.",
+     "en": "Full home screen with enlarged blocks: projects, today’s tasks and finances."
+    }
+   },
+   {
+    "k": "project",
+    "cap": {
+     "ru": "Проект открывается с задач",
+     "en": "A project opens on its tasks"
+    },
+    "f": "05-project",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Доска задач, холст и вкладка «О проекте» одного проекта.",
+     "en": "Task board, canvas and the About tab of the same project."
+    }
+   },
+   {
+    "k": "docs",
+    "cap": {
+     "ru": "Документы из одной основы",
+     "en": "Documents from one foundation"
+    },
+    "f": "13-docs",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Вкладка «Документы», лист коммерческого предложения и страница проекта для клиента.",
+     "en": "The Documents tab, a proposal sheet and the client-facing project page."
+    }
+   },
+   {
+    "k": "mobile",
+    "cap": {
+     "ru": "Не только за столом",
+     "en": "Not only at the desk"
+    },
+    "f": "08-mobile",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Четыре мобильных экрана: главная, проекты и задачи, задачи проекта и финансы.",
+     "en": "Four mobile views: home, projects and tasks, project tasks and finances."
+    }
+   }
+  ],
+  "proto": {
+   "ru": "https://makefolk.app/demo?lang=ru",
+   "en": "https://makefolk.app/demo?lang=en"
+  },
+  "ext": {
+   "ru": "https://dprofile.ru/case/199501/makefolk-platforma-dlia-dizainerov-uxui-i-aidentika",
+   "en": "https://www.behance.net/gallery/258198927/Makefolk-Design-Workspace-UXUI-Branding"
+  },
+  "cw": 2400,
+  "ch": 1290
+ },
+ {
+  "id": "racemo",
+  "name": "Racemo",
+  "title": {
+   "ru": "День сбора для каждого участка: веб для энолога и телефон для агронома",
+   "en": "The harvest day for every plot: a web app for the winemaker and a phone app for the agronomist"
+  },
+  "tags": {
+   "ru": [
+    "Web и mobile",
+    "Агротех",
+    "Дашборды"
+   ],
+   "en": [
+    "Web & Mobile",
+    "AgTech",
+    "Dashboards"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Продуктовый дизайнер",
+     "en": "Product designer"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Веб, iOS",
+     "en": "Web, iOS"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Статус",
+     "en": "Status"
+    },
+    {
+     "ru": "Кликабельный прототип",
+     "en": "Clickable prototype"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "Пробы записаны в тетради, прогноз в другом приложении, бригада и баки в таблице. Цель: подсказать винодельне, в какой день собирать каждый участок, и свести зрелость, риски и план сбора в одну картину.",
+   "en": "Samples live in a notebook, the forecast in another app, the crew and tanks in a spreadsheet. The goal: tell a winery which day to harvest each plot and bring ripeness, risks and the harvest plan into one picture."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "overview",
+    "cap": {
+     "ru": "Все хозяйство на одном экране",
+     "en": "The whole estate on one screen"
+    },
+    "f": "05-overview",
+    "w": 2400,
+    "h": 2091,
+    "alt": {
+     "ru": "Экран обзора: гроздь с показателями, список участков по порядку сбора, погода, пятна на листьях и влага.",
+     "en": "The overview screen: the cluster with its readings, plots in harvest order, weather, leaf spots and moisture."
+    }
+   },
+   {
+    "k": "compare",
+    "cap": {
+     "ru": "Карта с тремя слоями",
+     "en": "A map with three layers"
+    },
+    "f": "06-compare",
+    "w": 2400,
+    "h": {
+     "ru": 1936,
+     "en": 1937
+    },
+    "alt": {
+     "ru": "Карта хозяйства из восьми участков и сравнение участков Сорра и Валле.",
+     "en": "The estate map with eight plots and a comparison of the Sorra and Valle plots."
+    }
+   },
+   {
+    "k": "plan",
+    "cap": {
+     "ru": "План, который видит накладки",
+     "en": "A plan that sees clashes"
+    },
+    "f": "08-plan",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "План сбора: полосы участков по дням, загрузка бригады и заполнение баков.",
+     "en": "The harvest plan: plot bars by day, crew load and tank fill."
+    }
+   },
+   {
+    "k": "phone",
+    "cap": {
+     "ru": "Телефон агронома",
+     "en": "The agronomist’s phone"
+    },
+    "f": "09-phone",
+    "w": 2400,
+    "h": {
+     "ru": 3149,
+     "en": 3148
+    },
+    "alt": {
+     "ru": "Семь экранов телефона: дела на сегодня, обход ряда, сканер листа, проба, карта рядом, участок и счетчик ящиков.",
+     "en": "Seven phone screens: today’s tasks, row walk, leaf scanner, sample, map nearby, plot and crate counter."
+    }
+   }
+  ],
+  "proto": "https://lenkka-solo.github.io/racemo-app/",
+  "ext": {
+   "ru": "https://dprofile.ru/case/203897/racemo-platforma-umnogo-vinogradnika-uxui",
+   "en": "https://www.behance.net/gallery/260015127/Racemo-Smart-Vineyard-Platform-UXUI"
+  },
+  "cw": 2400,
+  "ch": 1509
+ },
+ {
+  "id": "lalo",
+  "name": "Lalo",
+  "title": {
+   "ru": "Разговорный английский с AI: говоришь вслух, а ошибки разбираешь потом",
+   "en": "Spoken English with AI: say it out loud first, go over mistakes later"
+  },
+  "tags": {
+   "ru": [
+    "Mobile App",
+    "EdTech",
+    "Айдентика"
+   ],
+   "en": [
+    "Mobile App",
+    "EdTech",
+    "Identity"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Продуктовый дизайнер",
+     "en": "Product designer"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    "iOS"
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Объем",
+     "en": "Scope"
+    },
+    {
+     "ru": "40 экранов, RU и EN",
+     "en": "40 screens, EN and RU"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "Человек годами учит английский, понимает фильмы и письма, а в живом разговоре замолкает. Цель: дать место, где можно говорить вслух каждый день, ошибаться без свидетелей и видеть, что именно поправить.",
+   "en": "People study English for years, follow films and emails, and still go quiet in a live conversation. The goal: give people a place to speak out loud every day, get things wrong with no one watching and see exactly what to fix."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "path",
+    "cap": {
+     "ru": "Один вечер по кругу",
+     "en": "One evening in a loop"
+    },
+    "f": "04-path",
+    "w": 2400,
+    "h": 1406,
+    "alt": {
+     "ru": "Шесть экранов одного вечера: цель, уровень, план, разговор, разбор и карточки.",
+     "en": "Six screens of one evening: goal, level, plan, talk, review and cards."
+    }
+   },
+   {
+    "k": "help",
+    "cap": {
+     "ru": "Помощь по просьбе",
+     "en": "Help on request"
+    },
+    "f": "07-help",
+    "w": 2400,
+    "h": 1337,
+    "alt": {
+     "ru": "Четыре подсказки во время разговора: цель на виду, та же мысль проще, готовая фраза и кнопка микрофона.",
+     "en": "Four kinds of help during a talk: the goal in sight, the same thought made simpler, a ready phrase and the mic button."
+    }
+   },
+   {
+    "k": "review",
+    "cap": {
+     "ru": "Ошибки видно на волне",
+     "en": "Mistakes on the wave"
+    },
+    "f": "08-review",
+    "w": 2400,
+    "h": 1646,
+    "alt": {
+     "ru": "Разбор разговора: красные места на волне, исправленная фраза и два экрана приложения.",
+     "en": "Talk review: red spots on the wave, a corrected phrase and two app screens."
+    }
+   },
+   {
+    "k": "phones",
+    "cap": {
+     "ru": "Экраны приложения",
+     "en": "App screens"
+    },
+    "f": "19-phones",
+    "w": 2400,
+    "h": 1543,
+    "alt": {
+     "ru": "Три телефона с экранами Lalo: план дня, разговор и уровень.",
+     "en": "Three phones with Lalo screens: the daily plan, a talk and the level."
+    }
+   }
+  ],
+  "proto": null,
+  "ext": {
+   "ru": "https://www.behance.net/gallery/260431785/Lalo-English-Speaking-App-UXUI-Branding",
+   "en": "https://www.behance.net/gallery/260431785/Lalo-English-Speaking-App-UXUI-Branding"
+  },
+  "cw": 2400,
+  "ch": 1474
+ },
+ {
+  "id": "circa",
+  "name": "Circa",
+  "title": {
+   "ru": "Прогноз энергии по часам: сон, пульс и привычки на одной шкале дня",
+   "en": "An hour-by-hour energy forecast: sleep, heart rate and habits on one dial of the day"
+  },
+  "tags": {
+   "ru": [
+    "Web и mobile",
+    "Здоровье",
+    "Дашборды"
+   ],
+   "en": [
+    "Web & Mobile",
+    "Health",
+    "Dashboards"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Продуктовый дизайнер",
+     "en": "Product designer"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Веб, iOS",
+     "en": "Web, iOS"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Объем",
+     "en": "Scope"
+    },
+    {
+     "ru": "51 экран, RU и EN",
+     "en": "51 screens, EN and RU"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "Трекеры сна и пульса показывают то, что уже случилось, а когда браться за сложную работу, человек решает наугад. Цель: превратить сон, пульс и привычки в прогноз энергии на каждый час и довести его до одного решения на день.",
+   "en": "Sleep and heart rate trackers show what has already happened, and when to take on hard work is still a guess. The goal: turn sleep, heart rate and habits into an energy forecast for every hour and bring it down to one decision for the day."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "dashboard",
+    "cap": {
+     "ru": "Весь день на одном экране",
+     "en": "The whole day on one screen"
+    },
+    "f": "05-dashboard",
+    "w": 2400,
+    "h": 1509,
+    "alt": {
+     "ru": "Главный экран Circa на ноутбуке: энергия сейчас 87, окно глубокой работы с 11:00 до 13:00.",
+     "en": "The Circa main screen on a laptop: energy now 87, a deep work window from 11:00 to 13:00."
+    }
+   },
+   {
+    "k": "days",
+    "cap": {
+     "ru": "Один прогноз, три дня",
+     "en": "One forecast, three days"
+    },
+    "f": "06-days",
+    "w": 2400,
+    "h": 1310,
+    "alt": {
+     "ru": "Телефон с экраном дня и три карточки: вчера, сегодня и завтра.",
+     "en": "A phone with the day screen and three cards: yesterday, today and tomorrow."
+    }
+   },
+   {
+    "k": "why",
+    "cap": {
+     "ru": "Прогноз объясняет себя",
+     "en": "A forecast that explains itself"
+    },
+    "f": "07-why",
+    "w": 2400,
+    "h": 1337,
+    "alt": {
+     "ru": "Кольцо прогноза и факторы окна 11:00–13:00: сон, вариабельность пульса и долг сна.",
+     "en": "The forecast ring and the factors behind the 11:00–13:00 window: sleep, HRV and sleep debt."
+    }
+   },
+   {
+    "k": "mobile",
+    "cap": {
+     "ru": "Приложение",
+     "en": "The app"
+    },
+    "f": "14-mobile",
+    "w": 2400,
+    "h": 1275,
+    "alt": {
+     "ru": "Мобильные экраны Circa веером на темном фоне.",
+     "en": "Circa mobile screens fanned out on a dark background."
+    }
+   }
+  ],
+  "proto": null,
+  "ext": {
+   "ru": "",
+   "en": "https://www.behance.net/gallery/260314487/Circa-Energy-Forecast-Dashboard-UXUI"
+  },
+  "cw": 2400,
+  "ch": 1474
+ },
+ {
+  "id": "trainers",
+  "name": {
+   "ru": "Тренажёры для ума",
+   "en": "Brain Trainers"
+  },
+  "title": {
+   "ru": "От отдельных игр к плану тренировок: новый сценарий, дизайн-система и 55 экранов для школьников 1–11 классов",
+   "en": "From separate games to a training plan: a new user journey, a design system and 55 screens for students in grades 1–11"
+  },
+  "tags": {
+   "ru": [
+    "Web и Mobile",
+    "EdTech",
+    "B2C"
+   ],
+   "en": [
+    "Web & Mobile",
+    "EdTech",
+    "B2C"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "UX/UI: от аудита до UI-кита",
+     "en": "UX/UI: from audit to UI kit"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Web, Mobile, Admin, лендинг",
+     "en": "Web, Mobile, Admin, landing page"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Статус",
+     "en": "Status"
+    },
+    {
+     "ru": "Редизайн и UI-кит",
+     "en": "Redesign and UI kit"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "Онлайн-тренажёры для школьников развивают память, внимание и мышление. Игры в сервисе были, а пути между ними не было.",
+   "en": "The online trainers for school students build memory, attention and thinking. The service had games, but no path between them."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "journey",
+    "cap": {
+     "ru": "Диагностика ведёт ребёнка дальше",
+     "en": "The assessment leads the child forward"
+    },
+    "f": "09-journey",
+    "w": 2400,
+    "h": 1564,
+    "alt": {
+     "ru": "Диагностика ведёт ребёнка дальше",
+     "en": "The assessment leads the child forward"
+    }
+   },
+   {
+    "k": "account",
+    "cap": {
+     "ru": "Следующий тест уже на главной",
+     "en": "The next test is right on the home screen"
+    },
+    "f": "10-account",
+    "w": 2400,
+    "h": {
+     "ru": 1748,
+     "en": 1750
+    },
+    "alt": {
+     "ru": "Следующий тест уже на главной",
+     "en": "The next test is right on the home screen"
+    }
+   },
+   {
+    "k": "catalog",
+    "cap": {
+     "ru": "Сначала то, что подобрано для ребёнка",
+     "en": "The child’s picks come first"
+    },
+    "f": "11-catalog",
+    "w": 2400,
+    "h": 1438,
+    "alt": {
+     "ru": "Сначала то, что подобрано для ребёнка",
+     "en": "The child's picks come first"
+    }
+   },
+   {
+    "k": "mobile",
+    "cap": {
+     "ru": "На телефоне первым идёт задание на сегодня",
+     "en": "On a phone, today’s task comes first"
+    },
+    "f": "22-mobile",
+    "w": 2400,
+    "h": 1455,
+    "alt": {
+     "ru": "На телефоне первым идёт задание на сегодня",
+     "en": "On a phone, today's task comes first"
+    }
+   }
+  ],
+  "proto": null,
+  "ext": {
+   "ru": "https://dprofile.ru/case/201502/trenazery-dlia-uma-redizain-edtech-platformy",
+   "en": "https://www.behance.net/gallery/259006155/Brain-Trainers-EdTech-Platform-Redesign-UXUI"
+  },
+  "cw": 2400,
+  "ch": 1877
+ },
+ {
+  "id": "klaris",
+  "name": "Klaris",
+  "title": {
+   "ru": "21 модуль фармпроизводства в одном спокойном интерфейсе: от сигнала датчика до подписанной записи",
+   "en": "21 modules of a pharma plant in one calm interface: from a sensor signal to a signed record"
+  },
+  "tags": {
+   "ru": [
+    "Web",
+    "Фарма",
+    "B2B",
+    "Дашборды"
+   ],
+   "en": [
+    "Web",
+    "Pharma",
+    "B2B",
+    "Dashboards"
+   ]
+  },
+  "facts": [
+   [
+    {
+     "ru": "Роль",
+     "en": "Role"
+    },
+    {
+     "ru": "Продуктовый дизайнер: дизайн и сборка",
+     "en": "Product designer: design and build"
+    }
+   ],
+   [
+    {
+     "ru": "Платформа",
+     "en": "Platform"
+    },
+    {
+     "ru": "Веб",
+     "en": "Web"
+    }
+   ],
+   [
+    {
+     "ru": "Год",
+     "en": "Year"
+    },
+    "2026"
+   ],
+   [
+    {
+     "ru": "Статус",
+     "en": "Status"
+    },
+    {
+     "ru": "Прототип в коде",
+     "en": "Coded prototype"
+    }
+   ]
+  ],
+  "task": {
+   "ru": "На фармпроизводстве мониторинг чистых помещений, задачи по качеству, допуски и обучение часто живут в разных системах и таблицах. Klaris собирает их в одно пространство и превращает плотные операционные данные в спокойный интерфейс.",
+   "en": "In pharma production, cleanroom monitoring, quality tasks, access and training often live in separate systems and spreadsheets. Klaris brings them into one workspace and turns dense operational data into a calm interface."
+  },
+  "cover": "01-cover",
+  "card": "00-card",
+  "shots": [
+   {
+    "k": "analytics",
+    "cap": {
+     "ru": "От аналитики сразу к действию",
+     "en": "From insight straight to action"
+    },
+    "f": "07-analytics",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Общий экран аналитики, индекс чистоты и карточки показателей.",
+     "en": "Analytics dashboard with the cleanliness index and key metric cards."
+    }
+   },
+   {
+    "k": "signal",
+    "cap": {
+     "ru": "От сигнала к решению",
+     "en": "From signal to resolution"
+    },
+    "f": "04-signal",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Аналитика, мониторинг зоны, проверка отклонения и назначение задачи.",
+     "en": "Analytics, zone monitoring, deviation review and task assignment."
+    }
+   },
+   {
+    "k": "sample",
+    "cap": {
+     "ru": "От пробы к подписанному результату",
+     "en": "From sample to signed result"
+    },
+    "f": "05-sample",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Реестр проб, сроки лабораторных тестов и статусы протоколов.",
+     "en": "Sample register, lab turnaround times and document statuses."
+    }
+   },
+   {
+    "k": "mobile",
+    "cap": {
+     "ru": "Тот же контекст на телефоне",
+     "en": "The same context on a phone"
+    },
+    "f": "11-mobile",
+    "w": 2400,
+    "h": 1500,
+    "alt": {
+     "ru": "Задачи, QR-пропуск и график смен в мобильном интерфейсе.",
+     "en": "Mobile tasks, QR pass and shift schedule."
+    }
+   }
+  ],
+  "proto": "https://lenkka-solo.github.io/klaris/",
+  "ext": "https://www.behance.net/gallery/255685027/Klaris-Pharmaceutical-Operations-Platform-UXUI",
+  "cw": 2400,
+  "ch": 1290
+ }
+];
+const QR = `<svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM1 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM0 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM17 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM16 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1z"/></svg>`;
+const SITE = 'https://lenkka-solo.github.io';
+const WA = 'https://wa.me/79373792432', TG = 'https://t.me/lenkka_solo', MAIL = "lenkka.solo@gmail.com";
+const params = new URLSearchParams(location.search);
+const store = { get(k, d){ try { const v = localStorage.getItem('deck:' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('deck:' + k, JSON.stringify(v)); } catch(e){} } };
+let lang = params.get('lang') === 'en' ? 'en' : params.get('lang') === 'ru' ? 'ru' : store.get('lang', 'ru');
+let pick = store.get('pick', {makefolk: true, racemo: true, lalo: true, circa: true, trainers: true, klaris: false, nda: true, ai: true});
+const NB = '\u00a0';
+const TY = {ru: /(^|[\s(«])(в|во|на|с|со|к|у|о|об|от|до|из|за|по|и|а|но|не|для|при|без|над|под|про|или|это) +/gi, en: /(^|[\s(“])(a|an|the|to|of|in|on|at|by|or|and|for|with|I) +/gi};
+const ty = s => { for(let i = 0; i < 3; i++) s = s.replace(TY[lang], '$1$2' + NB); return s.replace(/ +([—–·])/g, NB + '$1'); };
+const T = v => v == null ? '' : typeof v === 'string' ? v : (v[lang] || v.ru || '');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const X = v => esc(ty(T(v)));
+const img = (id, f, alt, sizes) => `<img src="/img/${id}-${lang}-${f}-1200.webp" srcset="/img/${id}-${lang}-${f}-1200.webp 1200w, /img/${id}-${lang}-${f}-2400.webp 2400w" sizes="${sizes || '900px'}" alt="${esc(T(alt) || '')}" loading="lazy" decoding="async">`;
+const ic = {
+  out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>'
+};
+const L = {
+  all: {ru: 'Все слайды', en: 'All slides'}, pick: {ru: 'Подборка', en: 'Selection'}, notes: {ru: 'Заметки', en: 'Notes'},
+  name: {ru: 'Елена Соловьева', en: 'Elena Soloveva'}, role: {ru: 'Продуктовый дизайнер (UX/UI)', en: 'Product Designer (UX/UI)'},
+  open: {ru: 'Открыта к работе', en: 'Open to roles'},
+  pickH: {ru: 'Подборка под вакансию', en: 'Tailor to the role'}, pickP: {ru: 'Выключенные слайды пропускаются. Выбор сохраняется в этом браузере.', en: 'Switched-off slides are skipped. The choice is saved in this browser.'},
+  ndaT: {ru: 'Опыт под NDA', en: 'NDA experience'}, aiT: {ru: 'AI в работе', en: 'AI in my work'},
+  task: {ru: 'Задача', en: 'The task'}, proto: {ru: 'Открыть прототип', en: 'Open the prototype'}, full: {ru: 'Полный кейс', en: 'Full case'}, site: {ru: 'Кейс на сайте', en: 'Case on the site'},
+  dec: {ru: 'Ключевые решения', en: 'Key decisions'}, cases: {ru: 'Кейсы', en: 'Cases'}, prs: {ru: 'Презентация', en: 'Presentation'}
+};
+const PROTO = {makefolk: 'https://makefolk.app/demo?lang=', klaris: SITE + '/klaris/', racemo: SITE + '/racemo-app/', trainers: 'case'};
+const caseHref = id => SITE + (lang === 'ru' ? '/ru' : '') + '/cases/' + id + '/';
+
+/* ---------- content ---------- */
+const EXP = [
+  {k: 'mf', n: 'Makefolk', r: {ru: 'Свой продукт', en: 'Own product'}, d: {ru: '2026 — сейчас', en: '2026 — now'}, a: 2026.0, b: 2027.0, now: true,
+   t: {ru: 'Придумала, спроектировала и собрала с AI платформу для дизайнеров. Работает на makefolk.app.', en: 'Conceived, designed and built with AI a workspace for designers. Live at makefolk.app.'}},
+  {k: 'apc', n: {ru: 'АгроПромЦифра', en: 'AgroPromCifra'}, r: {ru: 'Старший UX/UI-дизайнер', en: 'Senior UX/UI designer'}, d: {ru: 'апр 2025 — дек 2026', en: 'Apr 2025 — Dec 2026'}, a: 2025.25, b: 2027.0, nda: true,
+   t: {ru: 'Государственная цифровая платформа для участников агрорынка и связанные с ней системы. Проектировала сценарии для разных ролей пользователей в веб-версии и мобильном приложении: дашборды, реестры, поиск и фильтры. Собирала кликабельные прототипы в HTML, проводила UX-аудиты, развивала дизайн-систему.', en: 'A government digital platform for agricultural market participants and related systems. Designed flows for different user roles on web and mobile: dashboards, registries, search and filters. Built clickable HTML prototypes, ran UX audits and grew the design system.'}},
+  {k: 'ins', n: {ru: 'Туристическое страхование', en: 'Travel insurance'}, r: {ru: 'UX/UI-дизайнер', en: 'UX/UI designer'}, d: {ru: 'янв 2024 — фев 2025', en: 'Jan 2024 — Feb 2025'}, a: 2024.0, b: 2025.17, nda: true,
+   t: {ru: 'Информационная архитектура и CJM, вайрфреймы, финальные макеты, юзабилити-тесты, прототипы.', en: 'Information architecture and CJM, wireframes, final mockups, usability tests, prototypes.'}},
+  {k: 'obl', n: 'Oblako.ru', r: {ru: 'Графический и UX/UI-дизайнер', en: 'Graphic and UX/UI designer'}, d: {ru: 'июн 2024 — фев 2025', en: 'Jun 2024 — Feb 2025'}, a: 2024.42, b: 2025.17,
+   t: {ru: 'Креативы и баннеры для рекламы, лендинги на Tilda и их поддержка, редизайн корпоративного сайта.', en: 'Ad creatives and banners, Tilda landing pages and their upkeep, a corporate website redesign.'}},
+  {k: 'pw', n: 'Project Wave', r: {ru: 'Веб-дизайнер', en: 'Web designer'}, d: {ru: 'сен 2021 — мар 2025', en: 'Sep 2021 — Mar 2025'}, a: 2021.67, b: 2025.25,
+   t: {ru: 'Сайты и веб-интерфейсы, юзабилити-аудиты и контроль вёрстки, обучение младших дизайнеров.', en: 'Websites and web interfaces, usability audits and build QA, mentoring junior designers.'}},
+  {k: 'mit', n: 'MITLABS', r: {ru: 'Графический дизайнер', en: 'Graphic designer'}, d: {ru: 'май — дек 2023', en: 'May — Dec 2023'}, a: 2023.33, b: 2024.0,
+   t: {ru: 'Макеты медицинского портала вместе с арт-директором, презентации и лендинги.', en: 'Medical portal layouts with an art director, presentations and landing pages.'}},
+  {k: 'ag', n: 'AG digital', r: {ru: 'Веб-дизайнер', en: 'Web designer'}, d: {ru: 'апр — авг 2021', en: 'Apr — Aug 2021'}, a: 2021.25, b: 2021.67,
+   t: {ru: 'Сайты и редизайны на Tilda, баннеры, презентации, брендбуки.', en: 'Websites and redesigns on Tilda, banners, presentations, brand books.'}}
+];
+const NDA = [
+  {ru: 'Сценарии для разных ролей пользователей, веб и мобильная версия', en: 'Flows for different user roles, web and mobile'},
+  {ru: 'Дашборды, реестры, поиск и фильтры', en: 'Dashboards, registries, search and filters'},
+  {ru: 'Кликабельные прототипы в HTML', en: 'Clickable HTML prototypes'},
+  {ru: 'UX-аудиты', en: 'UX audits'},
+  {ru: 'Развитие дизайн-системы', en: 'Growing the design system'},
+  {ru: 'Интерактивные презентации в Figma', en: 'Interactive presentations in Figma'}
+];
+const APPROACH = [
+  [{ru: 'Сложные процессы', en: 'Complex processes'}, {ru: 'Разбираюсь в сложных процессах и превращаю их в интерфейс, где всё находится с первого раза.', en: 'I dig into complex processes and turn them into interfaces where everything is found on the first try.'}],
+  [{ru: 'Системность', en: 'Systems thinking'}, {ru: 'Думаю системой: один компонент, все его состояния и токены вместо случайных отступов.', en: 'I think in systems: one component, every state, and tokens instead of random spacing.'}],
+  [{ru: 'Прототип в коде', en: 'Coded prototypes'}, {ru: 'Довожу макет до прототипа в коде, который можно открыть по ссылке и протестировать.', en: 'I take a mockup all the way to a coded prototype you can open by link and test.'}]
+];
+const AI = [
+  [{ru: 'Исследования', en: 'Research'}, {ru: 'AI сжимает материалы и собирает черновик выводов. Выводы я сверяю с исходниками.', en: 'AI condenses the material and drafts the findings. I check the findings against the sources.'}],
+  [{ru: 'Тексты интерфейса', en: 'Interface copy'}, {ru: 'AI предлагает варианты. Финальную формулировку выбираю и правлю сама.', en: 'AI suggests options. I choose and edit the final wording myself.'}],
+  [{ru: 'Прототипы и код', en: 'Prototypes and code'}, {ru: 'AI пишет код по моим макетам и задачам. Каждое изменение я прохожу по сценарию, прежде чем показывать.', en: 'AI writes code from my mockups and tasks. I walk through every change by scenario before showing it.'}],
+  [{ru: 'Что не отдаю AI', en: 'What I keep'}, {ru: 'Продуктовые решения, структуру, приоритеты и приёмку результата.', en: 'Product decisions, structure, priorities and sign-off on the result.'}]
+];
+const TOOLS = ['Claude', 'ChatGPT', 'Codex', 'Lovable', 'Figma Make', 'Figma', 'Framer', 'Supabase', 'Vercel'];
+
+/* ---------- slides ---------- */
+const picked = () => CASES.filter(c => pick[c.id]);
+const top = (sec) => `<div class="top"><span><b>${esc(T(L.name))}</b> · ${esc(T(L.role))}</span><span>${esc(T(sec))}</span></div>`;
+const NOTES = {};
+function build(){
+  const S = [];
+  const cs = picked();
+  // 1 cover
+  S.push({id: 'cover', t: {ru: 'Обложка', en: 'Cover'}, cls: 's-cover', html: `
+    <div class="cl">
+      <div class="who"><img src="/img/me.webp" alt=""><div><b>${X(L.name)}</b><span>${X(L.role)}</span></div></div>
+      <h1 class="h1">${X({ru: 'Продуктовый дизайнер платформ с данными и AI-продуктов', en: 'Product designer for data platforms and AI products'})}</h1>
+      <p class="lead">${X({ru: 'Семь лет в дизайне. От сценариев и структуры до дизайн-системы и прототипа в коде.', en: 'Seven years in design. From flows and structure to a design system and a coded prototype.'})}</p>
+      <div class="row"><span class="pill"><i></i>${X(L.open)}</span><span class="p" style="font-size:18px">${X({ru: 'Работаю удалённо', en: 'Remote'})}</span></div>
+      <div class="cts"><span>lenkka-solo.github.io</span><span>@lenkka_solo</span><span>${MAIL}</span></div>
+    </div>
+    <div class="cr">${cs.slice(0, 4).map(c => `<div class="img">${img(c.id, c.card, '', '360px')}<span>${esc(T(c.name))}</span></div>`).join('')}</div>`,
+    n: {ru: ['Здравствуйте! Меня зовут Елена, я продуктовый дизайнер.', 'Семь лет в дизайне, последние годы работаю над платформами с данными и мобильными приложениями.', 'Довожу идеи до прототипа в коде, который можно открыть по ссылке.'],
+        en: ['Hi! My name is Elena, I’m a product designer.', 'I have seven years in design; lately I’ve worked on data-heavy platforms and mobile apps.', 'I take ideas all the way to a coded prototype you can open by link.']}});
+  // 2 agenda
+  const AG = [['about', {ru: 'Обо мне', en: 'About me'}, {ru: 'путь и сильные стороны', en: 'path and strengths'}], ['exp', {ru: 'Опыт', en: 'Experience'}, {ru: 'где и над чем работала', en: 'where and on what'}], ['cases', L.cases, {ru: `${cs.length} ${cs.length === 1 ? 'кейс' : cs.length < 5 ? 'кейса' : 'кейсов'}`, en: `${cs.length} case${cs.length === 1 ? '' : 's'}`}], ['approach', {ru: 'Как я работаю', en: 'How I work'}, {ru: 'подход и AI', en: 'approach and AI'}], ['end', {ru: 'Вопросы', en: 'Questions'}, {ru: 'и контакты', en: 'and contacts'}]];
+  S.push({id: 'agenda', t: {ru: 'План', en: 'Agenda'}, html: `${top({ru: 'План', en: 'Agenda'})}
+    <div class="ag"><div><span class="lab">${X({ru: 'План разговора', en: 'Today'})}</span><h2 class="h2" style="margin-top:20px">${X({ru: 'Коротко о главном, потом ваши вопросы', en: 'The short version, then your questions'})}</h2></div>
+    <ol>${AG.map(([to, a, b], i) => `<li><button type="button" data-go="${to}"><em>0${i + 1}</em><b>${X(a)}</b><span>${X(b)}</span></button></li>`).join('')}</ol></div>`,
+    n: {ru: ['Расскажу коротко о себе и опыте, покажу несколько кейсов и как я работаю.', 'Это займёт минут пятнадцать, потом буду рада ответить на вопросы.'], en: ['I’ll briefly cover my background, walk you through a few cases and how I work.', 'It takes about fifteen minutes, then I’m happy to answer your questions.']}});
+  // 3 about
+  S.push({id: 'about', t: {ru: 'Обо мне', en: 'About me'}, html: `${top({ru: 'Обо мне', en: 'About me'})}
+    <div class="ab"><div><span class="lab">${X({ru: 'Обо мне', en: 'About me'})}</span><h2 class="h2" style="margin-top:20px">${X({ru: 'От сайтов до платформ с данными и собственного продукта', en: 'From websites to data platforms and a product of my own'})}</h2>
+      <div class="txt"><p class="p">${X({ru: 'Пришла в дизайн через сайты и лендинги, потом несколько лет вела веб-проекты и учила младших дизайнеров работать в Figma.', en: 'I came to design through websites and landing pages, then spent several years on web projects and taught junior designers to work in Figma.'})}</p>
+      <p class="p">${X({ru: 'Дальше задачи стали сложнее: информационная архитектура и сценарии в страховом сервисе, а затем почти два года на государственной платформе для участников агрорынка. Параллельно собрала и запустила свой продукт.', en: 'Then the work got more complex: information architecture and flows at an insurance service, then almost two years on a government platform for agricultural market participants. Alongside that I built and launched a product of my own.'})}</p></div></div>
+    <div class="cards">
+      <div class="card"><b>${X({ru: '7 лет', en: '7 years'})}</b><span>${X({ru: 'в дизайне, из них последние годы в продуктовых задачах', en: 'in design, the recent ones in product work'})}</span></div>
+      <div class="card"><b class="sm">${X({ru: 'Платформы с данными', en: 'Data platforms'})}</b><span>${X({ru: 'дашборды, реестры, роли и сложные сценарии', en: 'dashboards, registries, roles and complex flows'})}</span></div>
+      <div class="card dk"><b class="sm">${X({ru: 'Прототипы в коде', en: 'Coded prototypes'})}</b><span>${X({ru: 'их можно открыть по ссылке и прощелкать', en: 'open them by link and click through'})}</span></div>
+    </div></div>`,
+    n: {ru: ['Начинала с сайтов и лендингов, несколько лет вела веб-проекты и обучала младших дизайнеров.', 'Потом перешла к продуктовым задачам: страховой сервис, затем государственная платформа для агрорынка.', 'Параллельно собрала и запустила свой продукт, Makefolk.'], en: ['I started with websites and landing pages, then led web projects and mentored junior designers.', 'Then I moved to product work: an insurance service, then a government platform for the agricultural market.', 'Alongside that, I built and launched my own product, Makefolk.']}});
+  // 4 experience
+  const Y0 = 2021, Y1 = 2027, pos = y => ((y - Y0) / (Y1 - Y0) * 100).toFixed(2) + '%';
+  S.push({id: 'exp', t: {ru: 'Опыт', en: 'Experience'}, html: `${top({ru: 'Опыт', en: 'Experience'})}
+    <div style="margin-top:36px"><span class="lab">${X({ru: 'Опыт', en: 'Experience'})}</span></div>
+    <div class="ex" style="margin-top:22px"><div class="gn">
+      <div class="ax"><span></span><div>${[2021, 2022, 2023, 2024, 2025, 2026].map(y => `<span style="left:${pos(y + .5)}">${y}</span>`).join('')}</div></div>
+      ${EXP.map((e, i) => `<button type="button" class="rw" data-exp="${i}" aria-pressed="${i === 1}"><span class="nm"><b>${X(e.n)}</b><span>${X(e.r)}</span></span><span class="tr"><i class="${e.now ? 'now' : ''}" style="left:${pos(e.a)};width:calc(${pos(e.b)} - ${pos(e.a)})"></i></span></button>`).join('')}
+    </div><div class="xd" id="xd"></div></div>`,
+    n: {ru: ['Последние почти два года — старший UX/UI-дизайнер на государственной платформе для агрорынка, проект под NDA.', 'До этого — страховой сервис: архитектура, сценарии, юзабилити-тесты.', 'Несколько лет вела веб-проекты в Project Wave. Сейчас развиваю свой продукт Makefolk.'], en: ['For almost two years I was a senior UX/UI designer on a government platform for the agricultural market. It’s under NDA.', 'Before that, a travel insurance service: information architecture, flows, usability tests.', 'For several years I worked on web projects at Project Wave. Now I’m growing my own product, Makefolk.']}});
+  // 5 NDA
+  if(pick.nda) S.push({id: 'nda', t: L.ndaT, html: `${top(L.ndaT)}
+    <div class="nd"><div><span class="lab">NDA · ${X({ru: 'апр 2025 — дек 2026', en: 'Apr 2025 — Dec 2026'})}</span><h2 class="h2" style="margin-top:20px">${X({ru: 'Государственная платформа для участников агрорынка', en: 'A government platform for agricultural market participants'})}</h2>
+      <p class="lead" style="margin-top:24px">${X({ru: 'Старший UX/UI-дизайнер. Платформа и связанные с ней системы, веб и мобильное приложение.', en: 'Senior UX/UI designer. The platform and related systems, web and mobile app.'})}</p>
+      <div class="note">${X({ru: 'Проект под NDA, поэтому без экранов. Могу устно рассказать о задачах, сценариях и решениях.', en: 'The project is under NDA, so there are no screens. I can talk through the tasks, flows and decisions.'})}</div></div>
+    <ul>${NDA.map((x, i) => `<li><em>0${i + 1}</em><span>${X(x)}</span></li>`).join('')}</ul></div>`,
+    n: {ru: ['Это проект под NDA, поэтому без экранов.', 'Проектировала сценарии для разных ролей пользователей: дашборды, реестры, поиск и фильтры, в вебе и мобильном приложении.', 'Собирала кликабельные прототипы в HTML, проводила UX-аудиты, развивала дизайн-систему.'], en: ['This project is under NDA, so I can’t show screens.', 'I designed flows for different user roles: dashboards, registries, search and filters, on web and mobile.', 'I built clickable HTML prototypes, ran UX audits and grew the design system.']}});
+  // 6 cases overview
+  const cols = cs.length <= 3 ? cs.length : cs.length === 4 ? 4 : 3;
+  S.push({id: 'cases', t: L.cases, html: `${top(L.cases)}
+    <div style="margin-top:36px;display:flex;justify-content:space-between;align-items:end"><div><span class="lab">${X(L.cases)}</span><h2 class="h2" style="margin-top:16px">${X({ru: 'Что покажу', en: 'What I’ll show'})}</h2></div><span class="p" style="font-size:17px">${X({ru: 'Нажмите на кейс, чтобы перейти к нему', en: 'Click a case to jump to it'})}</span></div>
+    <div class="cv" style="grid-template-columns:repeat(${cols},1fr)">${cs.map(c => `<button type="button" data-go="c-${c.id}"><div class="img">${img(c.id, c.card, '', '480px')}</div><b>${esc(T(c.name))}</b><span>${esc(T(c.tags).join(' · '))}</span></button>`).join('')}</div>`,
+    n: {ru: ['Покажу кейсы, которые ближе всего к вашей задаче.', 'По каждому: какая была задача, что я сделала и какие решения приняла.'], en: ['I’ll show the cases closest to what you do.', 'For each one: the task, what I did and the key decisions.']}});
+  // per case
+  cs.forEach((c, ci) => {
+    const pr = PROTO[c.id] === 'case' ? caseHref(c.id) : PROTO[c.id] ? (PROTO[c.id].endsWith('=') ? PROTO[c.id] + lang : PROTO[c.id]) : null;
+    const ext = T(c.ext);
+    const sec = {ru: `Кейс ${ci + 1} из ${cs.length}`, en: `Case ${ci + 1} of ${cs.length}`};
+    const rf = c.facts.find(f => f[0].ru === 'Роль'); const role = rf ? rf[1] : null;
+    S.push({id: 'c-' + c.id, t: c.name, html: `${top(sec)}
+      <div class="co"><div class="l"><span class="lab">${esc(T(c.name))}</span><h2 class="h2" style="margin-top:18px">${X(c.title)}</h2>
+        <div class="tsk"><small>${X(L.task)}</small><p class="p">${X(c.task)}</p></div>
+        <dl class="fx">${c.facts.map(f => `<div><dt>${X(f[0])}</dt><dd>${X(f[1])}</dd></div>`).join('')}</dl>
+        <div class="bts">${pr ? `<a class="btn" href="${esc(pr)}" target="_blank" rel="noopener">${ic.play} ${X(L.proto)}</a>` : ''}<a class="btn g" href="${esc(caseHref(c.id))}" target="_blank" rel="noopener">${X(L.site)} ${ic.out}</a>${!pr && ext ? `<a class="btn g" href="${esc(ext)}" target="_blank" rel="noopener">${/behance/.test(ext) ? 'Behance' : 'Dprofile'} ${ic.out}</a>` : ''}</div></div>
+      <div class="r"><div class="img" style="aspect-ratio:${c.cw}/${c.ch}">${img(c.id, c.cover, '', '880px')}</div><div class="chips">${T(c.tags).map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div></div>`,
+      n: {ru: [c.task.ru, role ? 'Моя роль: ' + role.ru + '.' : '', pr ? 'Могу открыть живой прототип и показать сценарий.' : 'Подробнее в полном кейсе по ссылке.'].filter(Boolean),
+          en: [c.task.en, role ? 'My role: ' + role.en + '.' : '', pr ? 'I can open the live prototype and walk you through the flow.' : 'More detail is in the full case.'].filter(Boolean)}});
+    S.push({id: 'd-' + c.id, t: {ru: c.name + ': решения', en: c.name + ': decisions'}, html: `${top(sec)}
+      <div style="margin-top:32px"><span class="lab">${esc(T(c.name))} · ${X(L.dec)}</span></div>
+      <div class="dc"><div class="tabs" role="tablist">${c.shots.map((s, i) => `<button type="button" role="tab" data-shot="${i}" aria-selected="${i === 0}"><em>0${i + 1}</em><b>${X(s.cap)}</b></button>`).join('')}</div>
+      <div class="scr"><div class="img">${c.shots.map((s, i) => img(c.id, s.f, s.alt, '1100px').replace('<img ', `<img class="${i === 0 ? 'on' : ''}" data-i="${i}" width="${s.w}" height="${s.h}" `)).join('')}</div><p data-alt>${X(c.shots[0].alt)}</p></div></div>`,
+      n: {ru: c.shots.map(s => s.cap.ru + (s.alt ? ': ' + s.alt.ru.replace(/\.$/, '').toLowerCase() : '')), en: c.shots.map(s => s.cap.en + (s.alt ? ': ' + s.alt.en.replace(/\.$/, '').toLowerCase() : ''))}, shots: c.shots});
+  });
+  // approach
+  S.push({id: 'approach', t: {ru: 'Как я работаю', en: 'How I work'}, html: `${top({ru: 'Как я работаю', en: 'How I work'})}
+    <div style="margin-top:36px"><span class="lab">${X({ru: 'Как я работаю', en: 'How I work'})}</span><h2 class="h2" style="margin-top:16px;max-width:16em">${X({ru: 'Сначала понять процесс, потом собрать систему и проверить её в живом прототипе', en: 'Understand the process, build a system, then test it in a live prototype'})}</h2></div>
+    <div class="ap">${APPROACH.map(([h, p], i) => `<div class="card${i === 2 ? ' dk' : ''}"><em>0${i + 1}</em><h3>${X(h)}</h3><p>${X(p)}</p></div>`).join('')}</div>`,
+    n: {ru: APPROACH.map(a => a[1].ru), en: APPROACH.map(a => a[1].en)}});
+  if(pick.ai) S.push({id: 'ai', t: L.aiT, html: `${top(L.aiT)}
+    <div class="ai"><div><span class="lab">${X(L.aiT)}</span><h2 class="h2" style="margin-top:20px">${X({ru: 'AI ускоряет рутину. Решения и проверка остаются за мной', en: 'AI speeds up the routine. Decisions and checks stay with me'})}</h2>
+      <div class="chips" style="margin-top:32px">${TOOLS.map(x => `<span class="chip">${x}</span>`).join('')}</div></div>
+    <ul>${AI.map(([h, p]) => `<li><b>${X(h)}</b><span>${X(p)}</span></li>`).join('')}</ul></div>`,
+    n: {ru: AI.map(a => a[0].ru + ': ' + a[1].ru.toLowerCase()), en: AI.map(a => a[0].en + ': ' + a[1].en.toLowerCase())}});
+  // end
+  S.push({id: 'end', t: {ru: 'Контакты', en: 'Contacts'}, cls: 's-end', html: `${top({ru: 'Спасибо', en: 'Thank you'})}
+    <div class="en"><div><h2 class="h1">${X({ru: 'Спасибо! Ваши вопросы?', en: 'Thank you! Any questions?'})}</h2>
+      <p class="lead">${X({ru: 'Ищу постоянную работу в продуктовой команде или агентстве, проектные задачи тоже рассматриваю. Работаю удалённо.', en: 'I’m looking for a permanent role in a product team or an agency, and I also consider project work. I work remotely.'})}</p>
+      <dl class="cts"><dt>${X({ru: 'Портфолио', en: 'Portfolio'})}</dt><dd>lenkka-solo.github.io</dd><dt>Telegram</dt><dd>@lenkka_solo</dd><dt>WhatsApp</dt><dd>+7 937 379-24-32</dd><dt>Email</dt><dd>${MAIL}</dd></dl></div>
+    <div class="qr">${QR}<span>lenkka-solo.github.io</span></div></div>`,
+    n: {ru: ['Спасибо за внимание! С удовольствием отвечу на вопросы.', 'Все кейсы и резюме есть на сайте, ссылка и QR-код на экране.'], en: ['Thank you! I’m happy to answer your questions.', 'All cases and my CV are on my website; the link and a QR code are on the screen.']}});
+  return S;
+}
+
+/* ---------- rendering & navigation ---------- */
+let SL = [], cur = 0, prev = 0;
+const deck = document.getElementById('deck');
+const chan = (() => { try { return new BroadcastChannel('lenkka-deck'); } catch(e){ return null; } })();
+function render(keepId){
+  SL = build();
+  deck.innerHTML = SL.map((s, i) => `<section class="slide ${s.cls || ''}" data-i="${i}" aria-label="${esc(T(s.t))}">${s.html}</section>`).join('') + '<div class="prog"><i id="pg"></i></div>';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T(L[e.dataset.t]));
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  const at = keepId ? SL.findIndex(s => s.id === keepId) : -1;
+  show(at >= 0 ? at : Math.min(cur, SL.length - 1), true);
+  exp(1);
+}
+function show(i, instant){
+  i = Math.max(0, Math.min(SL.length - 1, i));
+  prev = cur; cur = i;
+  deck.querySelectorAll('.slide').forEach((el, k) => { el.classList.toggle('on', k === i); el.classList.toggle('back', k < i); el.setAttribute('aria-hidden', k !== i); if(instant) el.style.transition = 'none'; });
+  if(instant) requestAnimationFrame(() => deck.querySelectorAll('.slide').forEach(el => el.style.transition = ''));
+  document.getElementById('cnt').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(SL.length).padStart(2, '0');
+  const pg = document.getElementById('pg'); if(pg) pg.style.width = ((i + 1) / SL.length * 100) + '%';
+  const id = SL[i].id; if(location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id + location.search);
+  document.title = T(SL[i].t) + ' — ' + T(L.name);
+  if(chan) chan.postMessage({type: 'state', i, id, lang});
+}
+const go = id => { const k = SL.findIndex(s => s.id === id); if(k >= 0) show(k); };
+function exp(i){
+  const e = EXP[i]; const xd = document.getElementById('xd'); if(!xd) return;
+  document.querySelectorAll('[data-exp]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.exp === i));
+  xd.innerHTML = `<span class="mono">${X(e.d)}</span><h3>${X(e.n)}</h3><span class="rl">${X(e.r)}</span>${e.nda ? '<span class="nda">NDA</span>' : ''}<p>${X(e.t)}</p>`;
+}
+function shot(btn){
+  const i = +btn.dataset.shot, sl = btn.closest('.slide'), s = SL[+sl.dataset.i];
+  sl.querySelectorAll('[data-shot]').forEach(b => b.setAttribute('aria-selected', b === btn));
+  sl.querySelectorAll('.scr img').forEach(im => im.classList.toggle('on', +im.dataset.i === i));
+  sl.querySelector('[data-alt]').textContent = ty(T(s.shots[i].alt) || '');
+}
+function fit(){
+  const bar = 44 + 14, pad = 28;
+  const k = Math.min((innerWidth - pad) / 1600, (innerHeight - pad - bar) / 900);
+  document.documentElement.style.setProperty('--k', Math.max(.18, k).toFixed(4));
+}
+function overview(open){
+  const ov = document.getElementById('ov');
+  if(open === false || (open == null && !ov.hidden)){ ov.hidden = true; return; }
+  ov.innerHTML = `<header><span>${X(L.all)}</span><button class="x" type="button" data-act="overview" aria-label="Close">✕</button></header><div class="grid">${SL.map((s, i) => `<button type="button" data-ov="${i}" aria-current="${i === cur}"><em>${String(i + 1).padStart(2, '0')}</em><b>${esc(T(s.t))}</b></button>`).join('')}</div>`;
+  ov.hidden = false;
+}
+function picker(open){
+  const pk = document.getElementById('pk'), b = document.getElementById('b-pk');
+  if(open === false || (open == null && !pk.hidden)){ pk.hidden = true; b.setAttribute('aria-expanded', 'false'); return; }
+  const row = (k, label) => `<li><button type="button" role="switch" data-pk="${k}" aria-checked="${!!pick[k]}"><span>${label}</span><span class="sw"></span></button></li>`;
+  pk.innerHTML = `<h4>${X(L.pickH)}</h4><p>${X(L.pickP)}</p><ul>${CASES.map(c => row(c.id, esc(T(c.name)))).join('')}<hr>${row('nda', X(L.ndaT))}${row('ai', X(L.aiT))}</ul>`;
+  pk.hidden = false; b.setAttribute('aria-expanded', 'true');
+}
+function notesWin(){
+  const u = location.pathname + '?mode=presenter&lang=' + lang + '#' + SL[cur].id;
+  const w = window.open(u, 'lenkka-deck-notes', 'width=900,height=640');
+  if(!w) location.href = u;
+}
+
+document.addEventListener('click', e => {
+  const x = e.target;
+  const a = x.closest('[data-act]');
+  if(a){ const k = a.dataset.act;
+    if(k === 'prev') show(cur - 1); else if(k === 'next') show(cur + 1);
+    else if(k === 'overview') overview(); else if(k === 'pick') picker(); else if(k === 'notes') notesWin();
+    else if(k === 'fs'){ try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch(err){} }
+    return; }
+  const lg = x.closest('[data-lang]'); if(lg){ lang = lg.dataset.lang; store.set('lang', lang); const id = SL[cur].id; render(id); if(!document.getElementById('pk').hidden) picker(true); return; }
+  const g = x.closest('[data-go]'); if(g){ go(g.dataset.go); return; }
+  const o = x.closest('[data-ov]'); if(o){ show(+o.dataset.ov); overview(false); return; }
+  const ex = x.closest('[data-exp]'); if(ex){ exp(+ex.dataset.exp); return; }
+  const sh = x.closest('[data-shot]'); if(sh){ shot(sh); return; }
+  const p = x.closest('[data-pk]'); if(p){ const k = p.dataset.pk; pick[k] = !pick[k]; if(!CASES.some(c => pick[c.id])) pick[k] = true; store.set('pick', pick); const id = SL[cur].id; render(id); picker(true); return; }
+  if(!x.closest('#pk') && !x.closest('#b-pk')) picker(false);
+});
+document.addEventListener('keydown', e => {
+  if(e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if(k === 'Escape'){ overview(false); picker(false); return; }
+  if(!document.getElementById('ov').hidden) return;
+  if(k === 'ArrowRight' || k === 'PageDown' || k === ' '){ e.preventDefault(); show(cur + 1); }
+  else if(k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); show(cur - 1); }
+  else if(k === 'Home') show(0); else if(k === 'End') show(SL.length - 1);
+  else if(k === 'o' || k === 'O' || k === 'щ' || k === 'Щ') overview();
+  else if(k === 'f' || k === 'F' || k === 'а' || k === 'А'){ try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch(err){} }
+  else if(k === 'n' || k === 'N' || k === 'т' || k === 'Т') notesWin();
+  else if(SL[cur] && SL[cur].shots && (k === 'ArrowDown' || k === 'ArrowUp')){
+    e.preventDefault(); const sl = deck.querySelector('.slide.on'); const bs = [...sl.querySelectorAll('[data-shot]')]; const at = bs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+    const nx = bs[(at + (k === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length]; shot(nx); }
+});
+// swipe on touch screens
+let tx = null; deck.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive: true});
+deck.addEventListener('touchend', e => { if(tx == null) return; const dx = e.changedTouches[0].clientX - tx; if(Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+addEventListener('resize', fit);
+addEventListener('hashchange', () => { const k = SL.findIndex(s => s.id === location.hash.slice(1)); if(k >= 0 && k !== cur) show(k); });
+
+/* ---------- presenter window: notes, next slide, timer ---------- */
+if(params.get('mode') === 'presenter'){
+  document.body.classList.add('presenter');
+  SL = build();
+  let i = Math.max(0, SL.findIndex(s => s.id === location.hash.slice(1)));
+  const t0 = Date.now();
+  const pv = document.getElementById('pv');
+  const draw = () => {
+    const s = SL[i], n = SL[i + 1];
+    const notes = s.n ? s.n[lang] : [];
+    pv.innerHTML = `<div class="cur"><small>${String(i + 1).padStart(2, '0')} / ${SL.length} · ${lang === 'ru' ? 'сейчас' : 'now'}</small><h2>${esc(T(s.t))}</h2><ul>${notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="side"><div class="box"><small class="mono" style="color:#6F6F69;font-size:12px">${lang === 'ru' ? 'ВРЕМЯ' : 'TIME'}</small><div class="tm" id="tm">00:00</div></div>
+      <div class="box nx"><small>${lang === 'ru' ? 'Дальше' : 'Next'}</small><b>${n ? esc(T(n.t)) : '—'}</b></div>
+      <div class="ctl"><button type="button" data-pv="1">${lang === 'ru' ? 'Вперёд' : 'Next'} →</button><button type="button" data-pv="-1">← ${lang === 'ru' ? 'Назад' : 'Back'}</button></div>
+      <p class="hint">${lang === 'ru' ? 'Это окно видите только вы. Покажите собеседнику вкладку с презентацией, а заметки держите здесь. Стрелки работают и в этом окне.' : 'Only you see this window. Share the presentation tab and keep the notes here. Arrow keys work in this window too.'}</p></div>`;
+  };
+  draw();
+  setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); const el = document.getElementById('tm'); if(el) el.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+  if(chan) chan.onmessage = m => { if(m.data.type === 'state'){ if(m.data.lang !== lang){ lang = m.data.lang; SL = build(); } i = m.data.i; draw(); } };
+  const step = d => { i = Math.max(0, Math.min(SL.length - 1, i + d)); draw(); if(chan) chan.postMessage({type: 'goto', i}); };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-pv]'); if(b) step(+b.dataset.pv); });
+  document.addEventListener('keydown', e => { if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown'){ e.preventDefault(); step(1); } else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); step(-1); } });
+  return;
+}
+if(chan) chan.onmessage = m => { if(m.data.type === 'goto') show(m.data.i); };
+fit();
+render(location.hash.slice(1) || null);
+})();
+</script>
+</body>
+</html>
